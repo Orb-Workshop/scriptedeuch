@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
 import Grid3D from "./Grid3D";
 import PathFinding from "./PathFinding";
+import type { PathElement } from "./PathFinding";
 
 test("PathFinding Init 1", () => {
     let g = new Grid3D({ width: 10, height: 10 });
     let p = new PathFinding(g);
+    expect(p).toBeDefined();
 });
 
 test("PathFinding Shortest Path 1", () => {
@@ -23,19 +25,19 @@ test("PathFinding Shortest Path 2", () => {
     expect(path_result).toBeDefined();
     const path = path_result.getPathTo(9, 9);
     expect(path.length).toEqual(19);
-    expect(path[0].x).toEqual(0);
-    expect(path[0].y).toEqual(0);
-    expect(path[0].z).toEqual(0);
+    expect(path[0]!.x).toEqual(0);
+    expect(path[0]!.y).toEqual(0);
+    expect(path[0]!.z).toEqual(0);
     const l_idx = path.length-1;
-    expect(path[l_idx].x).toEqual(9);
-    expect(path[l_idx].y).toEqual(9);
-    expect(path[l_idx].z).toEqual(0);
+    expect(path[l_idx]!.x).toEqual(9);
+    expect(path[l_idx]!.y).toEqual(9);
+    expect(path[l_idx]!.z).toEqual(0);
 });
 
 import { SeededRandomNumberGenerator } from "../random";
 test("PathFinding Shortest Path w Custom Cost Function", () => {
     const srng = new SeededRandomNumberGenerator("test");
-    const costFunction = (p, e1, e2) => {
+    const costFunction = (p: PathFinding, _e1: PathElement, e2: PathElement): number => {
 	const base_grid = p.base_grid;
 	const value = base_grid.getAt(e2.x, e2.y, e2.z);
 	switch(value) {
@@ -61,7 +63,7 @@ test("PathFinding Shortest Path w Custom Cost Function", () => {
 	});
 	g.setAt(i, j, k, v);
     });
-    let p = new PathFinding<string>(g);
+    let p = new PathFinding(g);
     let path_result = p.getShortestPaths({x: 0, y: 0, costFunction});
     let path = path_result.getPathTo(9, 9);
     path.forEach((p) => {

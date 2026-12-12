@@ -1,7 +1,5 @@
-import { Instance as CSS } from "cs_script/point_script";
 import type {
     CSPlayerPawn,
-    CSDamageFlags,
     Entity,
 } from "cs_script/point_script";
 import * as Base from "../base";
@@ -20,7 +18,7 @@ export default class PlayerMount extends Base.Actor {
     public mount_offset: SEMath.Vector3;
     public listener = new Event.Listener(PlayerMount.Tag);
     public global_listener = Event.GetGlobalListener();
-    constructor(player_pawn: CSPlayerPawn, { mount_entity, mount_offset }) {
+    constructor(player_pawn: CSPlayerPawn, { mount_entity, mount_offset }: { mount_entity: Entity, mount_offset?: SEMath.Vector3 }) {
         super();
         this.player_pawn = player_pawn;
         this.mount_entity = mount_entity;
@@ -42,7 +40,7 @@ export default class PlayerMount extends Base.Actor {
     }
 
     public static IsMounted(player: CSPlayerPawn): boolean {
-        return player?.mounted;
+        return !!(player as any)?.mounted;
     }
 
     private UpdatePawnPosition(): void {
@@ -56,12 +54,12 @@ export default class PlayerMount extends Base.Actor {
     private MountPlayer(): void {
         this.UpdatePawnPosition();
         this.player_pawn.SetParent(this.mount_entity);
-        this.player_pawn.mounted = true;
+        (this.player_pawn as any).mounted = true;
     }
 
     public UnMountPlayer(): void {
         this.player_pawn.SetParent(null);
-        this.player_pawn.mounted = false;
+        (this.player_pawn as any).mounted = false;
         this.Remove();
     }
 

@@ -1,10 +1,7 @@
 /**
    Entity Adapter for 'point_soundevent' cs2 entity.
  */
-import {
-    Instance as CSS,
-    Entity,
-} from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
 import * as Util from "../util";
@@ -36,15 +33,15 @@ export default class PointSoundEvent extends EntityHelper {
 
     // IO Event Inputs
 
-    SetSoundEventName(soundevent_name: string, opts = {}): void {
+    SetSoundEventName(soundevent_name: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "SetSoundEventName", value: soundevent_name, ...opts});
     }
 
-    StartSound(opts = {}): void {
+    StartSound(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "StartSound", ...opts});
     }
 
-    StopSound(opts = {}): void {
+    StopSound(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "StopSound", ...opts});
     }
 

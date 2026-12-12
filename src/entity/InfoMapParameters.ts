@@ -1,14 +1,9 @@
 /**
    Entity Adapter for 'info_map_parameters' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type {
-    Entity,
-} from "cs_script/point_script";
-import { default as EntityHelper, MaybeEntity } from "./EntityHelper";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
+import { default as EntityHelper } from "./EntityHelper";
 import * as Util from "../util";
-import * as Event from "../event";
-import { RemoveActorOnRoundEnd } from "./util";
 
 export const CLASSNAME = "info_map_parameters";
 
@@ -37,7 +32,7 @@ export default class InfoMapParameters extends EntityHelper {
 
     // IO Event Inputs
 
-    public FireWinCondition(value: WinCondition, opts = {}): void {
+    public FireWinCondition(value: WinCondition, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "FireWinCondition", value, ...opts });
     }
 }

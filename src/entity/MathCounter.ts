@@ -1,8 +1,7 @@
 /**
    Entity Adapter for 'MathCounter'
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type { Entity } from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import * as Util from "../util";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
@@ -32,47 +31,47 @@ export default class MathCounter extends EntityHelper {
     }
 
     // IO Event Inputs
-    public Enable(opts = {}): void {
+    public Enable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Enable", ...opts });
     }
 
-    public Disable(opts = {}): void {
+    public Disable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Disable", ...opts });
     }
 
-    public Add(value: number, opts = {}): void {
+    public Add(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Add", value, ...opts });
     }
 
-    public Subtract(value: number, opts = {}): void {
+    public Subtract(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Subtract", value, ...opts });
     }
 
-    public Multiply(value: number, opts = {}): void {
+    public Multiply(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Multiply", value, ...opts });
     }
 
-    public Divide(value: number, opts = {}): void {
+    public Divide(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Divide", value, ...opts });
     }
 
-    public SetValue(value: number, opts = {}): void {
+    public SetValue(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetValue", value, ...opts });
     }
 
-    public GetValue(opts = {}): void {
+    public GetValue(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "GetValue", ...opts });
     }
 
-    public SetValueNoFire(value: number, opts = {}): void {
+    public SetValueNoFire(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetValueNoFire", value, ...opts });
     }
 
-    public SetHitMax(value: number, opts = {}): void {
+    public SetHitMax(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetHitMax", value, ...opts });
     }
 
-    public SetHitMin(value: number, opts = {}): void {
+    public SetHitMin(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetHitMin", value, ...opts });
     }
 

@@ -4,9 +4,11 @@
 
 import { Instance as CSS } from "cs_script/point_script";
 import type {
-    Entity,
+    CSDamageTypes,
+    CSWeaponBase,
     CSMoveType,
-    RotationVector,
+    EntFireOptions,
+    Entity,
 } from "cs_script/point_script";
 import * as Base from "../base";
 import * as SEMath from "../math";
@@ -24,27 +26,43 @@ interface ConnectionData {
     id: number;
 }
 
+interface MoveValues {
+    position?: SEMath.Vector3;
+    angles?: SEMath.QAngle;
+    velocity?: SEMath.Vector3;
+    angularVelocity?: SEMath.Vector3;
+}
+
+interface TeleportValues {
+    position?: SEMath.Vector3;
+    rotation?: SEMath.QAngle;
+    angles?: SEMath.QAngle;
+    velocity?: SEMath.Vector3;
+    angularVelocity?: SEMath.Vector3;
+}
+
+interface TakeDamageValues {
+    damage: number;
+    inflictor?: Entity | null;
+    attacker?: Entity | null;
+    weapon?: CSWeaponBase | null;
+    damageType?: CSDamageTypes;
+    damageFlags?: any;
+    hitGroup?: any;
+}
 
 
-export default abstract class EntityHelper {
+export default class EntityHelper {
     private connection_ids: Map<string, ConnectionData> = new Map();
     private entity: Entity;
     constructor(entity: Entity | EntityHelper) {
-        this.entity = entity?.raw || entity;
-    }
-
-    abstract public static Find<T = EntityHelper>(r: RegExp | string): T {
-        // Overload with each inherited entity helper by classname
-    }
-
-    abstract public static FindAll<T = EntityHelper>(r: RegExp | string): Array<T> {
-        // Overload with each inherited entity helper by classname
+        this.entity = entity instanceof EntityHelper ? entity.raw : entity;
     }
 
     public static FindByClassStrict(classname: string, r: RegExp | string): EntityHelper {
-	const e = Base.Asset.FindByClass(classname, r);
-	if (!e) throw new Error(`Failed to find '${classname}' with search pattern '${r.toString()}'`);
-	return new EntityHelper(e);
+        const e = Base.Asset.FindByClass(classname, r);
+        if (!e) throw new Error(`Failed to find '${classname}' with search pattern '${r.toString()}'`);
+        return new EntityHelper(e);
     }
 
     public static FindByClass(classname: string, r: RegExp | string, error = false): EntityHelper | null {
@@ -52,7 +70,7 @@ export default abstract class EntityHelper {
         if (!e && error)
             throw new Error(`Failed to find '${classname}' with search pattern '${r.toString()}'`);
         else if (!e && !error) return null;
-        return new EntityHelper(e);
+        return new EntityHelper(e as Entity);
     }
 
     public static FindAllByClass(classname: string, r: RegExp | string): Array<EntityHelper> {
@@ -62,47 +80,32 @@ export default abstract class EntityHelper {
 
     public get raw(): Entity { return this.entity }
 
-    public FireIO(opts = {}) {
-        opts.target = this.raw;
-        if (!opts.input) {
-            CSS.Msg("Error: Fired event with no input.");
-            return;
-        }
-        CSS.EntFireAtTarget(opts);
+    public FireIO(opts: EntFireOptions): void {
+        CSS.EntFireAtTarget({ ...opts, target: this.raw });
     }
 
-    public FireUser1(opts = {}): void {
-        this.FireIO({input: "FireUser1", ...opts});
+    public FireUser1(value?: any): void {
+        this.FireIO({ input: "FireUser1", value });
     }
 
-    public FireUser2(opts = {}): void {
-        this.FireIO({input: "FireUser2", ...opts});
+    public FireUser2(value?: any): void {
+        this.FireIO({ input: "FireUser2", value });
     }
 
-    public FireUser3(opts = {}): void {
-        this.FireIO({input: "FireUser3", ...opts});
+    public FireUser3(value?: any): void {
+        this.FireIO({ input: "FireUser3", value });
     }
 
-    public FireUser4(opts = {}): void {
-        this.FireIO({input: "FireUser4", ...opts});
-    }
-
-    private resetCallbacks(): void {
-        this.connection_ids.forEach(({ id, callback }, event_name) => {
-            CSS.DisconnectOutput(id);
-            const new_id = CSS.ConnectOutput(this.raw, event_name, callback);
-            this.connection_ids.set(event_name, { new_id, callback });
-        });
+    public FireUser4(value?: any): void {
+        this.FireIO({ input: "FireUser4", value });
     }
 
     /** Represents EventListening of IO entities with `this.ConnectOutput`
         TODO: Use Global Events to 'latch onto' the callbacks this method represents.
      */
     public ConnectOutput(event_name: string, callback: ConnectOutputCallback): void {
-        if (this.connection_ids.has(event_name)) {
-            const old_id = this.connection_ids.get(event_name).id;
-            CSS.DisconnectOutput(old_id);
-        }
+        const old = this.connection_ids.get(event_name);
+        if (old) CSS.DisconnectOutput(old.id);
         const id = CSS.ConnectOutput(this.raw, event_name, callback);
         this.connection_ids.set(event_name, { id, callback });
     }
@@ -118,7 +121,7 @@ export default abstract class EntityHelper {
     //
 
     public IsValid(): boolean {
-        return this.raw?.IsValid() as boolean;
+        return this.raw.IsValid();
     }
 
     public GetAbsOrigin(): SEMath.Vector3 {
@@ -142,15 +145,15 @@ export default abstract class EntityHelper {
     }
 
     public GetLocalVelocity(): SEMath.Vector3 {
-        return SEMath.Vector3.From(this.raw.GetAbsVelocity());
+        return SEMath.Vector3.From(this.raw.GetLocalVelocity());
     }
 
     public GetAbsAngularVelocity(): SEMath.Vector3 {
-	return SEMath.Vector3.From(this.raw.GetAbsAngularVelocity());
+        return SEMath.Vector3.From(this.raw.GetAbsAngularVelocity());
     }
 
     public GetLocalAngularVelocity(): SEMath.Vector3 {
-	return SEMath.Vector3.From(this.raw.GetLocalAngularVelocity());
+        return SEMath.Vector3.From(this.raw.GetLocalAngularVelocity());
     }
 
     public GetEyeAngles(): SEMath.QAngle {
@@ -161,20 +164,20 @@ export default abstract class EntityHelper {
         return SEMath.Vector3.From(this.raw.GetEyePosition());
     }
 
-    public Teleport({position, rotation, velocity, angularVelocity, ...opts}): void {
-        this.raw.Teleport({position, rotation, velocity, angularVelocity, ...opts});
+    public Teleport({ position, rotation, velocity, angularVelocity, ...opts }: TeleportValues): void {
+        this.raw.Teleport({ position, rotation, velocity, angularVelocity, ...opts });
     }
 
-    public Move(newValues: { position?: SEMath.Vector3, angles?: SEMath.QAngle, velocity?: SEMath.Vector3, angularVelocity?: SEMath.Vector3 }): void {
-	this.raw.Move(newValues);
+    public Move(newValues: MoveValues): void {
+        this.raw.Move(newValues);
     }
 
     public GetMoveType(): CSMoveType {
-	return this.raw.GetMoveType();
+        return this.raw.GetMoveType();
     }
 
     public SetMoveType(moveType: CSMoveType): void {
-	this.raw.SetMoveType(moveType);
+        this.raw.SetMoveType(moveType);
     }
 
     public GetClassName(): string {
@@ -189,19 +192,19 @@ export default abstract class EntityHelper {
         this.raw.SetEntityName(s);
     }
 
-    public GetOwner(): Entity | undefined {
+    public GetOwner(): Entity | null {
         return this.raw.GetOwner();
     }
 
-    public SetOwner(e: Entity): void {
+    public SetOwner(e: Entity | null): void {
         this.raw.SetOwner(e);
     }
 
-    public GetParent(): Entity | undefined {
+    public GetParent(): Entity | null {
         return this.raw.GetParent();
     }
 
-    public SetParent(e: Entity): void {
+    public SetParent(e: Entity | null): void {
         this.raw.SetParent(e);
     }
 
@@ -222,7 +225,7 @@ export default abstract class EntityHelper {
     }
 
     public GetMaxHealth(): number {
-        return this.GetMaxHealth();
+        return this.raw.GetMaxHealth();
     }
 
     public SetMaxHealth(hp: number): void {
@@ -241,11 +244,11 @@ export default abstract class EntityHelper {
         return this.raw.IsWorld();
     }
 
-    public GetGroundEntity(): Entity | undefined {
+    public GetGroundEntity(): Entity | null {
         return this.raw.GetGroundEntity();
     }
 
-    public TakeDamage({ damage, inflictor, attacker, weapon, ...opts }): number {
+    public TakeDamage({ damage, inflictor, attacker, weapon, ...opts }: TakeDamageValues): number {
         return this.raw.TakeDamage({ damage, inflictor, attacker, weapon, ...opts });
     }
 
@@ -253,8 +256,8 @@ export default abstract class EntityHelper {
         this.raw.Kill();
     }
 
-    public KillHierarchy(opts = {}): void {
-        this.FireIO({ input: "KillHierarchy", ...opts });
+    public KillHierarchy(): void {
+        this.FireIO({ input: "KillHierarchy" });
     }
 
     public KillAll(): void {
@@ -263,5 +266,21 @@ export default abstract class EntityHelper {
 
     public Remove(): void {
         this.raw.Remove();
+    }
+
+    public GetEntityHandle(): number {
+        return this.raw.GetEntityHandle();
+    }
+
+    public IsCrouched(): boolean {
+        return this.raw.IsCrouched();
+    }
+
+    public WasInputJustPressed(input: any): boolean {
+        return this.raw.WasInputJustPressed(input);
+    }
+
+    public ForceSpawn(...args: any[]): Entity[] {
+        return this.raw.ForceSpawn(...args);
     }
 }

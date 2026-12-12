@@ -1,6 +1,6 @@
 import Actor from "./Actor";
 
-type ThinkCallback = (instance: ThinkTask) => void;
+type ThinkCallback = (instance: ThinkTask) => { abort?: boolean } | void;
 
 /**
    Implementation of Actor as a repeatable think function task.
@@ -15,7 +15,7 @@ export default class ThinkTask extends Actor {
     }
     
     override Think() {
-        const chk = this.callback(this);
+        const chk = this.callback(this) as { abort?: boolean } | undefined;
         if (chk?.abort === true) this.Remove();
     }
 }

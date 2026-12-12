@@ -1,6 +1,6 @@
 import Actor from "./Actor";
 
-type MessageCallback = (tag: string, data: any, instance: MessageTask) => void;
+type MessageCallback = (tag: string, data: any, instance: MessageTask) => { abort?: boolean } | void;
 
 /**
    Implementation of Actor as a message passage task, for sending and
@@ -16,7 +16,7 @@ export default class MessageTask extends Actor {
     }
 
     override ReceiveMessage(tag: string, data: any): void {
-        const chk = this.callback(tag, data, this);
+        const chk = this.callback(tag, data, this) as { abort?: boolean } | undefined;
         if (chk?.abort === true) this.Remove();
     }
 }

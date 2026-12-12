@@ -4,9 +4,9 @@ import {
     CSPlayerPawn,
     CSWeaponBase,
     PointTemplate,
-    TraceResult,
 } from "cs_script/point_script";
-import { Actor, Asset, Default } from "../base";
+import type { TraceResult } from "cs_script/point_script";
+import { Actor, Default } from "../base";
 import * as Math from "../math";
 import { UniqueGen } from "../util";
 
@@ -55,12 +55,11 @@ export default class Projectile extends Actor {
     public last_position: Math.Vector3;
     public initial_rotation: Math.QAngle;
     public initial_velocity: Math.Vector3;
-    public template: PointTemplate;
-    public entity: Entity;
-    public entity_children: Array<Entity>;
+    public template: PointTemplate;    public entity!: Entity;
+    public entity_children: Array<Entity> = [];
     public collision_radius: number;
-    public weapon: CSWeaponBase;
-    public owner: CSPlayerPawn;
+    public weapon: CSWeaponBase | null;
+    public owner: CSPlayerPawn | null;
     public fizzle_delay: number;
     public damage: number;
     public damage_type: number;
@@ -116,6 +115,20 @@ export default class Projectile extends Actor {
         ignore_players = false,
         remove_on_collision = false,
         disable_gravity = false,
+    }: {
+        position?: Math.Vector3,
+        rotation?: Math.QAngle,
+        velocity?: Math.Vector3,
+        template?: PointTemplate,
+        collision_radius?: number,
+        weapon?: CSWeaponBase | null,
+        owner?: CSPlayerPawn | null,
+        fizzle_delay?: number,
+        damage?: number,
+        damage_type?: number,
+        ignore_players?: boolean,
+        remove_on_collision?: boolean,
+        disable_gravity?: boolean,
     } = {}) {
         super();
         this.initial_position = position;
@@ -144,9 +157,11 @@ export default class Projectile extends Actor {
     Fire(): Projectile {
         if (this.state !== ProjectileState.IDLE)
             throw new Error("Already Fired!");
-        [this.entity, ...this.entity_children] = this.template.ForceSpawn(
+        const spawned = this.template.ForceSpawn(
             this.initial_position,
             this.initial_rotation);
+        this.entity = spawned[0]!;
+        this.entity_children = spawned.slice(1);
 
         // handle this.disable_gravity
         if (this.disable_gravity)
@@ -160,11 +175,11 @@ export default class Projectile extends Actor {
         return this;
     }
 
-    private getCurrentPosition(): Vector3 {
+    private getCurrentPosition(): Math.Vector3 {
         return Math.Vector3.From(this.entity.GetAbsOrigin());
     }
 
-    private getLastPosition(): number {
+    private getLastPosition(): Math.Vector3 {
         return this.last_position;
     }
 
@@ -201,9 +216,9 @@ export default class Projectile extends Actor {
         const player_hit = entity_hit as CSPlayerPawn;
         player_hit.TakeDamage({
             damage: this.damage,
-            attacker: this.owner,
-            inflictor: this.weapon,
-            weapon: this.weapon,
+            attacker: this.owner as CSPlayerPawn,
+            inflictor: this.weapon as CSWeaponBase,
+            weapon: this.weapon as CSWeaponBase,
             damageType: this.damage_type, // CRUSH?
         });
     }

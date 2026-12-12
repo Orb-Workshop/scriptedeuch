@@ -2,8 +2,7 @@
    Entity Adapter for 'LogicRelay'
 */
 
-import { Instance as CSS } from "cs_script/point_script";
-import type { Entity } from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import * as Util from "../util";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
@@ -33,23 +32,23 @@ export default class LogicRelay extends EntityHelper {
     }
 
     // IO Event Inputs
-    public Enable(opts = {}): void {
+    public Enable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Enable", ...opts });
     }
 
-    public Disable(opts = {}): void {
+    public Disable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Disable", ...opts });
     }
 
-    public Toggle(opts = {}): void {
+    public Toggle(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Toggle", ...opts });
     }
 
-    public Trigger(opts = {}): void {
+    public Trigger(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Trigger", ...opts });
     }
 
-    public CancelPending(opts = {}): void {
+    public CancelPending(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "CancelPending", ...opts });
     }
 

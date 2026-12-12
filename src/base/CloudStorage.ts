@@ -4,7 +4,7 @@
 
 // Generate a unique ID for this server instance
 function generateUID(): string {
-    rInt = (i: number) => Math.floor(Math.random() * i);
+    const rInt = (i: number) => Math.floor(Math.random() * i);
     let s = "";
     for (let i = 0; i < 32; i++) {
         s += "" + rInt(10);
@@ -12,11 +12,11 @@ function generateUID(): string {
     return s;
 };
 
-const UID = generateUID();
+export const UID = generateUID();
 
 /**
    To guarantee write access
  */
-export async function Transact(key: string, data: any) {
+export async function Transact(_key: string, _data: any) {
 
 }

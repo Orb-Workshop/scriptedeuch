@@ -1,13 +1,9 @@
 /**
    Entity Adapter for 'func_tracktrain' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type {
-    Entity,
-} from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
-import * as Base from "../base";
 import * as Util from "../util";
 import { default as BaseModelEntity } from "./BaseModelEntity";
 
@@ -36,67 +32,67 @@ export default class FuncTrackTrain extends BaseModelEntity {
 
     // IO Event Inputs
 
-    public DisableShadows(opts = {}): void {
+    public DisableShadows(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableShadows", ...opts });
     }
 
-    public EnableShadows(opts = {}): void {
+    public EnableShadows(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableShadows", ...opts });
     }
 
-    public SetSpeed(value: number, opts = {}): void {
+    public SetSpeed(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetSpeed", value, ...opts });
     }
 
-    public SetMaxSpeed(value: number, opts = {}): void {
+    public SetMaxSpeed(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetMaxSpeed", value, ...opts });
     }
 
-    public SetMoveDistanceFromEnd(value: number, opts = {}): void {
+    public SetMoveDistanceFromEnd(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetMoveDistanceFromEnd", value, ...opts });
     }
 
-    public SetSpeedDir(value: number, opts = {}): void {
+    public SetSpeedDir(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetSpeedDir", value, ...opts });
     }
 
-    public Stop(opts = {}): void {
+    public Stop(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Stop", ...opts });
     }
 
-    public StartForward(opts = {}): void {
+    public StartForward(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "StartForward", ...opts });
     }
 
-    public StartBackward(opts = {}): void {
+    public StartBackward(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "StartBackward", ...opts });
     }
 
-    public Resume(opts = {}): void {
+    public Resume(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Resume", ...opts });
     }
 
-    public Reverse(opts = {}): void {
+    public Reverse(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Reverse", ...opts });
     }
 
-    public Toggle(opts = {}): void {
+    public Toggle(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Toggle", ...opts });
     }
 
-    public MoveToPathNode(value: string, opts = {}): void {
+    public MoveToPathNode(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "MoveToPathNode", value, ...opts });
     }
 
-    public TeleportToPathNode(value: string, opts = {}): void {
+    public TeleportToPathNode(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "TeleportToPathNode", value, ...opts });
     }
 
-    public LockOrientation(opts = {}): void {
+    public LockOrientation(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "LockOrientation", ...opts });
     }
 
-    public UnlockOrientation(opts = {}): void {
+    public UnlockOrientation(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "UnlockOrientation", ...opts });
     }
 

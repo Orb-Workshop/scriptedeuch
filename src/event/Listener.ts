@@ -3,10 +3,9 @@
    this functionality into receivers that can be assigned event
    callbacks in a particular event format.
 */
-import { Instance as CSS } from "cs_script/point_script";
 import * as Base from "../base";
 
-export type Callback = (any) => void;
+export type Callback = (arg0: any) => void;
 
 /** Similar to Base.MessageTask, except it processes an event structure.
 
@@ -22,7 +21,7 @@ export default class Listener extends Base.Actor {
     /** Will listen to actor messages with given `tag` during instantiation */
     private tag: string
     private receivers: Map<string, Callback> = new Map();
-    constructor(tag) {
+    constructor(tag: string) {
         super();
         this.tag = tag;
     }
@@ -32,7 +31,7 @@ export default class Listener extends Base.Actor {
         const { event_name = null,
                 event_data = null } = data;
         if (this.receivers.has(event_name))
-            this.receivers.get(event_name)(event_data);
+            this.receivers.get(event_name)!(event_data);
     }
 
     public On(event_name: string, event_callback: Callback): Listener {

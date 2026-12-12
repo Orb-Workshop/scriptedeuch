@@ -4,10 +4,10 @@
 */
 
 export default class Signal {
-    static Listener: Function = null;
+    static Listener: Function | null = null;
     private subscribers: Set<Function> = new Set();
     private value: any;
-    constructor(initial_value = false) {
+    constructor(initial_value: any = false) {
         this.value = initial_value;
     }
 
@@ -23,7 +23,7 @@ export default class Signal {
         });
 
         return {
-            set: (_) => { throw new Error("Computed is Read-Only"); },
+            set: (_value: any) => { throw new Error("Computed is Read-Only"); },
             get: () => value_signal.get(),
         }
     }

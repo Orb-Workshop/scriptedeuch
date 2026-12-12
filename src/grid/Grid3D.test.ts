@@ -7,7 +7,7 @@ test("Grid3D Init 1", () => {
     expect(g.height).toEqual(1);
     expect(g.depth).toEqual(1);
     expect(g.data.length).toEqual(1);
-    expect(g.getAt(0,0,0)).toEqual(null);
+    expect<unknown>(g.getAt(0,0,0)).toBeNull();
 });
 
 test("Grid3D Init 2", () => {
@@ -167,7 +167,7 @@ test("Grid3D lensFromIndex", () => {
     });
 
     g.forEachIndex((i, j, k) => {
-	expect(g.lensFromIndex(g.index(i, j, k)).get(), g.index(i, j, k));
+	expect(g.lensFromIndex(g.index(i, j, k)).get()).toEqual(g.index(i, j, k));
     });
 });
 
@@ -182,6 +182,6 @@ test("Grid3D lensFromIndex 2", () => {
 
     g.forEachIndex((i, j, k) => {
 	const idx = g.index(i, j, k);
-	expect(g.lensFromIndex(idx).get(), idx);
+	expect(g.lensFromIndex(idx).get()).toEqual(idx);
     });
 });

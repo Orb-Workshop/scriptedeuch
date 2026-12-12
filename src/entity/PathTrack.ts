@@ -1,13 +1,9 @@
 /**
    Entity Adapter for 'path_track' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type {
-    Entity,
-} from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
-import * as Base from "../base";
 import * as Util from "../util";
 import { default as BaseModelEntity } from "./BaseModelEntity";
 
@@ -36,27 +32,27 @@ export default class PathTrack extends BaseModelEntity {
 
     // IO Event Inputs
 
-    public TogglePath(opts = {}): void {
+    public TogglePath(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "TogglePath", ...opts });
     }
 
-    public EnablePath(opts = {}): void {
+    public EnablePath(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnablePath", ...opts });
     }
 
-    public DisablePath(opts = {}): void {
+    public DisablePath(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisablePath", ...opts });
     }
 
-    public ToggleAlternatePath(opts = {}): void {
+    public ToggleAlternatePath(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "ToggleAlternatePath", ...opts });
     }
 
-    public EnableAlternatePath(opts = {}): void {
+    public EnableAlternatePath(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableAlternatePath", ...opts });
     }
 
-    public DisableAlternatePath(opts = {}): void {
+    public DisableAlternatePath(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableAlternatePath", ...opts });
     }
 

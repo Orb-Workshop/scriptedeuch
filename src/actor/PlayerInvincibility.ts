@@ -1,4 +1,3 @@
-import { Instance as CSS } from "cs_script/point_script";
 import type {
     CSPlayerPawn,
 } from "cs_script/point_script";
@@ -28,18 +27,18 @@ export default class PlayerInvincibility extends Base.Actor {
         this._register();
     }
 
-    SendMessage(event_name: string, event_data): void {
+    SendMessage(event_name: string, event_data: any): void {
         Base.Actor.SendMessage(PlayerInvincibility.Tag, { event_name, event_data });
     }
 
     private _register(): void {
-        const playerInvincibilitySystem = Mount.GetSystem(DefaultSystemName);
+        const playerInvincibilitySystem = Mount.GetSystem(DefaultSystemName) as PlayerInvincibilitySystem;
         playerInvincibilitySystem.Register(this.player_pawn);
         this.SendMessage("Invincible",  { player_pawn: this.player_pawn });
     }
 
     private _unregister(): void {
-        const playerInvincibilitySystem = Mount.GetSystem(DefaultSystemName);
+        const playerInvincibilitySystem = Mount.GetSystem(DefaultSystemName) as PlayerInvincibilitySystem;
         playerInvincibilitySystem.Unregister(this.player_pawn);
         this.SendMessage("Unvincible",  { player_pawn: this.player_pawn });
     }
@@ -75,7 +74,7 @@ class PlayerInvincibilitySystem extends Base.System {
         this.invincible_players.delete(player_pawn);
     }
 
-    override OnBeforePlayerDamage(event) {
+    override OnBeforePlayerDamage(event: any) {
         const player_pawn = event.player;
         if (!this.invincible_players.has(player_pawn)) return;
         return { abort: true }; // Cancel the Damage Event.

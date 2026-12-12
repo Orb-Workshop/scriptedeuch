@@ -1,12 +1,9 @@
 /**
    Entity Adapter for 'point_worldtext' cs2 entity.
  */
-import { Instance as CSS } from "cs_script/point_script";
-import type { Entity } from "cs_script/point_script";
+import type { Entity, Color as SEColor, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
-import type { ConnectOutputCallback } from "./EntityHelper";
 import * as Util from "../util";
-import type { Color as SEColor } from "./Color";
 
 /** The cs2 entity we're adapting to */
 export const CLASSNAME: string = "point_worldtext";
@@ -35,20 +32,20 @@ export default class PointWorldText extends EntityHelper {
 
     // IO Event Inputs
 
-    SetMessage(msg: string, opts = {}): void {
+    SetMessage(msg: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "SetMessage", value: msg, ...opts});
     }
 
-    Color(c: SEColor, opts = {}): void {
+    Color(c: SEColor, opts: Partial<EntFireOptions> = {}): void {
         const scolor = [c.r, c.g, c.b, c.a].join(" ");
         this.FireIO({input: "Color", value: scolor, ...opts});
     }
 
-    Enable(opts = {}): void {
+    Enable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "Enable", ...opts});
     }
 
-    Disable(opts = {}): void {
+    Disable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "Disable", ...opts});
     }
 }

@@ -1,15 +1,9 @@
 /**
    Entity Adapter for 'info_particle_system' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import {
-    Entity,
-    Vector as VectorType,
-} from "cs_script/point_script";
-import { default as EntityHelper, MaybeEntity } from "./EntityHelper";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
+import { default as EntityHelper } from "./EntityHelper";
 import * as Util from "../util";
-import * as Event from "../event";
-import { RemoveActorOnRoundEnd } from "./util";
 
 export const CLASSNAME = "info_particle_system";
 
@@ -38,43 +32,43 @@ export default class InfoParticleSystem extends EntityHelper {
 
     // IO Event Inputs
 
-    public Start(opts = {}): void {
+    public Start(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Start", ...opts });
     }
 
-    public Stop(opts = {}): void {
+    public Stop(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Stop", ...opts });
     }
 
-    public Freeze(opts = {}): void {
+    public Freeze(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Freeze", ...opts });
     }
 
-    public Thaw(opts = {}): void {
+    public Thaw(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Thaw", ...opts });
     }
 
-    public StopPlayEndCap(opts = {}): void {
+    public StopPlayEndCap(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "StopPlayEndCap", ...opts });
     }
 
-    public DestroyImmediately(opts = {}): void {
+    public DestroyImmediately(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DestroyImmediately", ...opts });
     }
 
-    public SetControlPoint(x = 0, y = 0, z = 0, opts = {}): void {
+    public SetControlPoint(x = 0, y = 0, z = 0, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetControlPoint", value: [x, y, z].join(" "), ...opts });
     }
 
-    public SetDataControlPointX(value: number = 0, opts = {}): void {
+    public SetDataControlPointX(value: number = 0, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetDataControlPointX", value, ...opts });
     }
 
-    public SetDataControlPointY(value: number = 0, opts = {}): void {
+    public SetDataControlPointY(value: number = 0, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetDataControlPointY", value, ...opts });
     }
 
-    public SetDataControlPointZ(value: number = 0, opts = {}): void {
+    public SetDataControlPointZ(value: number = 0, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetDataControlPointZ", value, ...opts });
     }
 }

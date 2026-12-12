@@ -5,16 +5,9 @@
 
    - env_shooter entities will not spawn in cs2 maps. This class is deprecated.
  */
-import {
-    Instance as CSS,
-    Entity,
-    Vector as VectorType,
-    QAngle as QAngleType,
-} from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import * as Util from "../util";
-import * as Event from "../event";
-import { RemoveActorOnRoundEnd } from "./util";
 
 export const CLASSNAME = "env_shooter";
 
@@ -43,7 +36,7 @@ export default class EnvironmentShooter extends EntityHelper {
 
     // IO Event Inputs
 
-    public Shoot(opts = {}): void {
+    public Shoot(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Shoot", ...opts });
     }
 }

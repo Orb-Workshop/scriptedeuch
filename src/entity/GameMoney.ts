@@ -1,10 +1,10 @@
 /**
    Entity Adapter for 'game_money'
 */
-import { Instance as CSS } from "cs_script/point_script";
 import type {
     Entity,
     CSPlayerPawn,
+    EntFireOptions,
 } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
@@ -49,23 +49,23 @@ export default class GameMoney extends EntityHelper {
     }
 
     // IO Event Inputs
-    SetMoneyAmount(value: number, opts = {}): void {
+    SetMoneyAmount(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "SetMoneyAmount", value, ...opts});
     }
 
-    AddMoneyPlayer(opts = {}): void {
+    AddMoneyPlayer(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "AddMoneyPlayer", ...opts});
     }
 
-    AddTeamMoneyTerrorist(opts = {}): void {
+    AddTeamMoneyTerrorist(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "AddTeamMoneyTerrorist", ...opts});
     }
 
-    AddTeamMoneyCT(opts = {}): void {
+    AddTeamMoneyCT(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "AddTeamMoneyCT", ...opts});
     }
 
-    SpendMoneyFromPlayer(opts = {}): void {
+    SpendMoneyFromPlayer(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({input: "SpendMoneyFromPlayer", ...opts});
     }
 

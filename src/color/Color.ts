@@ -1,8 +1,6 @@
 /** implements cs2 color and includes additional helper methods when dealing with colors... */
 import type { Color as ColorType } from "cs_script/point_script";
-import { Instance as CSS } from "cs_script/point_script";
 
-const MIN_VALUE = 0;
 const MAX_VALUE = 255;
 
 interface HSLAType {
@@ -44,6 +42,9 @@ export default class Color implements ColorType {
         const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
         const p = 2 * l - q;
 
+        let r: number;
+        let g: number;
+        let b: number;
         r = hue2rgb(p, q, h / 360 + 1 / 3);
         g = hue2rgb(p, q, h / 360);
         b = hue2rgb(p, q, h / 360 - 1 / 3);
@@ -74,7 +75,7 @@ export default class Color implements ColorType {
             s = (max - min) / (2.0 - max - min);
         }
 
-        let h;
+        let h = 0;
         if (r_norm == max) {
             h = (g_norm - b_norm) / (max - min);
         }

@@ -1,10 +1,7 @@
 /**
    Entity Adapter for 'info_particle_target'
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type {
-    Entity,
-} from "cs_script/point_script";
+import type { Entity } from "cs_script/point_script";
 import EntityHelper from "./EntityHelper";
 import * as Util from "../util";
 

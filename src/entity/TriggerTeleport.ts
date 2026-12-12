@@ -1,7 +1,4 @@
-import {
-    Instance as CSS,
-    Entity,
-} from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
 import * as Util from "../util";
@@ -29,20 +26,20 @@ export default class TriggerTeleport extends EntityHelper {
 
     public static FindAll(r: RegExp | string): Array<TriggerTeleport> {
         const es = EntityHelper.FindAllByClass(CLASSNAME, r);
-        return es.map(e => new TriggerTeleport(e));
+        return es.map(e => new TriggerTeleport(e.raw));
     }
 
     // Input IO
 
-    Enable(opts = {}): void {
+    Enable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Enable", ...opts });
     }
 
-    Disable(opts = {}): void {
+    Disable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Disable", ...opts });
     }
 
-    Toggle(opts = {}): void {
+    Toggle(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Toggle", ...opts });
     }
 

@@ -1,13 +1,9 @@
 /**
    Entity Adapter for 'env_shake' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type {
-    Entity,
-} from "cs_script/point_script";
-import { default as EntityHelper, MaybeEntity } from "./EntityHelper";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
+import { default as EntityHelper } from "./EntityHelper";
 import * as Util from "../util";
-import * as Event from "../event";
 
 export const CLASSNAME = "env_shake";
 
@@ -35,19 +31,19 @@ export default class EnvironmentShake extends EntityHelper {
 
     // IO Event Inputs
 
-    public StartShake(opts = {}): void {
+    public StartShake(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "StartShake", ...opts });
     }
 
-    public StopShake(opts = {}): void {
+    public StopShake(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "StopShake", ...opts });
     }
 
-    public Amplitude(opts = {}): void {
+    public Amplitude(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Amplitude", ...opts });
     }
 
-    public Frequency(opts = {}): void {
+    public Frequency(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Frequency", ...opts });
     }
 

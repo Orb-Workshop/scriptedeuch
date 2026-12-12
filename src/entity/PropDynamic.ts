@@ -1,15 +1,10 @@
 /**
    Entity Adapter for 'prop_dynamic'
  */
-import {
-    Instance as CSS,
-    Entity,
-    Color as ColorType,
-} from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import * as Util from "../util";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
-import BaseModelEntity from "./BaseModelEntity";
 import FuncBreakable from "./FuncBreakable";
 
 export const CLASSNAME = "prop_dynamic";
@@ -37,96 +32,96 @@ export default class PropDynamic extends FuncBreakable {
 
     // IO Event Inputs
 
-    public FollowEntity(opts = {}): void {
+    public FollowEntity(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "FollowEntity", ...opts });
     }
 
-    public Skin(value: number, opts = {}): void {
+    public Skin(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Skin", value, ...opts });
     }
 
-    public SetRenderAttribute(value: string, opts = {}): void {
+    public SetRenderAttribute(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetRenderAttribute", value, ...opts });
     }
 
-    public ClearRenderAttribute(opts = {}): void {
+    public ClearRenderAttribute(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "ClearRenderAttribute", ...opts });
     }
 
-    public EnableShadow(opts = {}): void {
+    public EnableShadow(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableShadow", ...opts });
     }
 
-    public DisableShadow(opts = {}): void {
+    public DisableShadow(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableShadow", ...opts });
     }
 
-    public EnableCollision(opts = {}): void {
+    public EnableCollision(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableCollision", ...opts });
     }
 
-    public DisableCollision(opts = {}): void {
+    public DisableCollision(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableCollision", ...opts });
     }
 
-    public SetNavIgnore(opts = {}): void {
+    public SetNavIgnore(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetNavIgnore", ...opts });
     }
 
-    public SetAnimGraphParameter(name: string, value: any, opts = {}): void {
+    public SetAnimGraphParameter(name: string, value: any, opts: Partial<EntFireOptions> = {}): void {
         value = `${name}=${value}`;
         this.FireIO({ input: "SetAnimGraphParameter", value, ...opts });
     }
 
-    public SetRagdollProfile(value: string, opts = {}): void {
+    public SetRagdollProfile(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetRagdollProfile", value, ...opts });
     }
 
-    public TurnOn(opts = {}): void {
+    public TurnOn(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "TurnOn", ...opts });
     }
 
-    public TurnOff(opts = {}): void {
+    public TurnOff(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "TurnOff", ...opts });
     }
 
-    public Enable(opts = {}): void {
+    public Enable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Enable", ...opts });
     }
 
-    public Disable(opts = {}): void {
+    public Disable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Disable", ...opts });
     }
 
-    public SetBodyGroup(value: number, opts = {}): void {
+    public SetBodyGroup(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetBodyGroup", value, ...opts });
     }
 
-    public SetAnimationLooping(value: string, opts = {}): void {
+    public SetAnimationLooping(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetAnimationLooping", value, ...opts });
     }
 
-    public SetAnimationNoResetLooping(value: string, opts = {}): void {
+    public SetAnimationNoResetLooping(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetAnimationNoResetLooping", value, ...opts });
     }
 
-    public SetIdleAnimationLooping(value: string, opts = {}): void {
+    public SetIdleAnimationLooping(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetIdleAnimationLooping", value, ...opts });
     }
 
-    public SetAnimationNotLooping(value: string, opts = {}): void {
+    public SetAnimationNotLooping(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetAnimationNotLooping", value, ...opts });
     }
 
-    public SetAnimationNoResetNotLooping(value: string, opts = {}): void {
+    public SetAnimationNoResetNotLooping(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetAnimationNoResetNotLooping", value, ...opts });
     }
 
-    public SetIdleAnimationNotLooping(value: string, opts = {}): void {
+    public SetIdleAnimationNotLooping(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetIdleAnimationNotLooping", value, ...opts });
     }
 
-    public SetPlaybackRate(value: number, opts = {}): void {
+    public SetPlaybackRate(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetPlaybackRate", value, ...opts });
     }
 

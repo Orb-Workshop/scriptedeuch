@@ -1,8 +1,7 @@
 /**
    Entity Adapter for 'func_button' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type { Entity } from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
 import * as Util from "../util";
@@ -34,31 +33,31 @@ export default class FuncButton extends BaseModelEntity {
 
     // Input IO
 
-    Enable(opts = {}): void {
+    Enable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Enable", ...opts });
     }
 
-    Disable(opts = {}): void {
+    Disable(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Disable", ...opts });
     }
 
-    Lock(opts = {}): void {
+    Lock(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Lock", ...opts });
     }
 
-    Unlock(opts = {}): void {
+    Unlock(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Unlock", ...opts });
     }
 
-    Press(opts = {}): void {
+    Press(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Press", ...opts });
     }
 
-    PressIn(opts = {}): void {
+    PressIn(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "PressIn", ...opts });
     }
 
-    PressOut(opts = {}): void {
+    PressOut(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "PressOut", ...opts });
     }
 

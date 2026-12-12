@@ -34,19 +34,36 @@ import GridLens from "./GridLens";
 import GridError from "./GridError";
 import type GridType from "./GridType";
 
+interface Grid3DOptions<T> {
+    width?: number;
+    height?: number;
+    depth?: number;
+    sentinel?: T;
+}
+
+interface Grid3DSlice {
+    x?: number;
+    y?: number;
+    z?: number;
+    width?: number;
+    height?: number;
+    depth?: number;
+}
+
 export default class Grid3D<T = number> implements GridType<T> {
-    private data: Array<T> = [];
+    data: Array<T> = [];
 
     width: number;
     height: number;
     depth: number;
+    sentinel: T;
 
-    constructor(obj = {}) {
+    constructor(obj: Grid3DOptions<T> = {}) {
         this.width = obj.width ?? 1;
         this.height = obj.height ?? 1;
         this.depth = obj.depth ?? 1;
-        this.sentinel = obj.sentinel ?? null;
-        this.forEachIndex((i, j, k) => {
+        this.sentinel = obj.sentinel ?? (null as unknown as T);
+        this.forEachIndex(() => {
             this.data.push(this.sentinel);
         });
 
@@ -56,7 +73,7 @@ export default class Grid3D<T = number> implements GridType<T> {
     }
 
     clone(): Grid3D<T> {
-        let g = new Grid3D({
+        let g = new Grid3D<T>({
             width: this.width,
             height: this.height,
             depth: this.depth,
@@ -99,18 +116,18 @@ export default class Grid3D<T = number> implements GridType<T> {
         if (j >= this.height) throw new GridError("'j' index is out of bounds. j >= height");
         if (k < 0) throw new GridError("'k' index is out of bounds. k < 0.");
         if (k >= this.depth) throw new GridError("'k' index is out of bounds. k >= depth");
-        return this.data[this.index(i, j, k)];
+        return this.data[this.index(i, j, k)]!;
     }
 
     getAtIndex(idx: number): T {
-        return this.data[idx];
+        return this.data[idx]!;
     }
 
     setAt(i: number, j: number, k: number, value: T): void {
         this.data[this.index(i, j, k)] = value;
     }
 
-    hasAt(i: number, j: number, k: number): boolean {
+    hasAt(i: number, j: number, k: number = 0): boolean {
 	if (i < 0) return false;
         if (i >= this.width) return false;
         if (j < 0) return false;
@@ -157,7 +174,7 @@ export default class Grid3D<T = number> implements GridType<T> {
        Returns true if a SubGrid with the given attributes will fit
        within the current Grid3D
      */
-    fitsSubGrid(opts): boolean {
+    fitsSubGrid(opts: Grid3DSlice): boolean {
         const {
             x = 0,
             y = 0,
@@ -196,7 +213,7 @@ export default class Grid3D<T = number> implements GridType<T> {
        - SubGrids can also be converted into a BBox3, to check
          intersections, between grids.
      */
-    subGrid(opts): SubGrid<T> {
+    subGrid(opts: Grid3DSlice): SubGrid<T> {
         const {
             x = 0,
             y = 0,
@@ -232,7 +249,7 @@ export default class Grid3D<T = number> implements GridType<T> {
        BBox3 Functionality
     */
     toBBox3(): BBox3 {
-	return new BBox3(this.x, this.y, this.z,
+	return new BBox3(0, 0, 0,
 			 this.width, this.height, this.depth);
     }
 
@@ -258,7 +275,6 @@ export default class Grid3D<T = number> implements GridType<T> {
     lensFromIndex(idx: number): GridLens<T> {
 	const w = this.width;
 	const h = this.height;
-	const d = this.depth;
 	let v = Math.floor(idx);
 
 	const z = Math.floor(v / (w * h));

@@ -10,7 +10,8 @@
  */
 import { Mount } from "../mount";
 import * as Base from "../base";
-import { default as Listener, Callback } from "./Listener";
+import { default as Listener } from "./Listener";
+import type { Callback } from "./Listener";
 import { default as Sender } from "./Sender";
 
 export const SystemName = "GlobalEvents";
@@ -42,11 +43,11 @@ class EventSystem extends Base.System {
         this.sender.Send("RoundStart");
     }
 
-    override OnRoundEnd(event): void {
+    override OnRoundEnd(event: any): void {
         this.sender.Send("RoundEnd", event);
     }
 
-    override OnPlayerJump(event): void {
+    override OnPlayerJump(event: any): void {
         this.sender.Send("PlayerJump", event);
     }
 }

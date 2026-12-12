@@ -10,8 +10,6 @@
 import { System } from "../base";
 import type  {
     Entity,
-    CSPlayerPawn,
-    BaseModelEntity,
 } from "cs_script/point_script";
 import type IEffect from "./IEffect";
 

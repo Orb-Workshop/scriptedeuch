@@ -1,11 +1,9 @@
 /**
    Entity Adapter for 'env_hudhint' cs2 entity.
  */
-import { Instance as CSS } from "cs_script/point_script";
-import type { Entity } from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import * as Util from "../util";
-import * as Event from "../event";
 
 export const CLASSNAME = "env_hudhint";
 
@@ -22,7 +20,7 @@ export default class EnvironmentHudHint extends EntityHelper {
 
     public static Find(r: RegExp | string): EnvironmentHudHint {
         // Overload with each entity helper
-        const e = EntityHelper.FindByClassStrict(CLASSNAME, r, true);
+        const e = EntityHelper.FindByClassStrict(CLASSNAME, r);
         return new EnvironmentHudHint(e.raw);
     }
 
@@ -33,12 +31,12 @@ export default class EnvironmentHudHint extends EntityHelper {
 
     // IO Event Inputs
 
-    public ShowHudHint(opts = {}): void {
+    public ShowHudHint(opts: Partial<EntFireOptions> = {}): void {
         // TODO: Needs activator, consider erroring out when no activator present?
         this.FireIO({ input: "ShowHudHint", ...opts });
     }
 
-    public HideHudHint(opts = {}): void {
+    public HideHudHint(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "HideHudHint", ...opts });
     }
 }

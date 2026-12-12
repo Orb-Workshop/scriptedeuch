@@ -77,8 +77,8 @@ export default abstract class Actor implements ActorInterface {
             try {
                 this.Think();
             }
-            catch(e: Error) {
-                CSS.Msg(`Actor Think Error: ${e.toString()}`);
+            catch(e) {
+                CSS.Msg(`Actor Think Error: ${String(e)}`);
             }
             this.last_think = CSS.GetGameTime();
         }
@@ -102,7 +102,7 @@ export default abstract class Actor implements ActorInterface {
        preferred over this method.
 
      */
-    ReceiveMessage(tag: string, data: any): void {}
+    ReceiveMessage(_tag: string, _data: any): void {}
 
     /**
        Override Method. Is called at the `think_interval`.

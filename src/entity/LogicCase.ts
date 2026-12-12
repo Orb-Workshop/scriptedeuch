@@ -1,8 +1,7 @@
 /**
    Entity Adapter for 'LogicCase'
  */
-import { Instance as CSS } from "cs_script/point_script";
-import type { Entity } from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import * as Util from "../util";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
@@ -31,19 +30,19 @@ export default class LogicCase extends EntityHelper {
     }
 
     // IO Event Inputs
-    public InValue(value: number, opts = {}): void {
+    public InValue(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "InValue", value, ...opts });
     }
 
-    public PickRandom(opts = {}): void {
+    public PickRandom(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "PickRandom", ...opts });
     }
 
-    public PickRandomShuffle(opts = {}): void {
+    public PickRandomShuffle(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "PickRandomShuffle", ...opts });
     }
 
-    public ResetShuffle(opts = {}): void {
+    public ResetShuffle(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "ResetShuffle", ...opts });
     }
 

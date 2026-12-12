@@ -1,7 +1,6 @@
 /**
    Entity Adapter for 'info_target'
 */
-import { Instance as CSS } from "cs_script/point_script";
 import type {
     Entity,
 } from "cs_script/point_script";

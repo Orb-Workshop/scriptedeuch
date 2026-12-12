@@ -3,7 +3,6 @@
 */
 import { Instance as CSS } from "cs_script/point_script";
 import type { PointTemplate, Entity } from "cs_script/point_script";
-import { Memoize } from "../util";
 
 /**
     Search for a class type partially matching a given entity

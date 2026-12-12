@@ -11,7 +11,7 @@ export default class GridLens<T> {
     y: number;
     z: number;
 
-    constructor(parent, x, y, z) {
+    constructor(parent: GridType<T>, x: number, y: number, z: number) {
 	this.parent = parent;
 
 	this.x = x;
@@ -46,7 +46,7 @@ export default class GridLens<T> {
 
     bottom(): GridLens<T>|null {
 	if (this.z <= 0) return null;
-	return new GridLens<T>(this.parent, this.x, this.y. this.z-1);
+	return new GridLens<T>(this.parent, this.x, this.y, this.z-1);
     }
 
     up(): GridLens<T>|null {
@@ -69,7 +69,7 @@ export default class GridLens<T> {
         return new GridLens<T>(this.parent, this.x-1, this.y, this.z);
     }
 
-    withOwner(g: GridType): GridLens<T> {
+    withOwner(g: GridType<T>): GridLens<T> {
 	if (this.x >= g.width)
 	    throw new GridError(`GridLens' new owner is out of bounds. x = ${this.x}`);
 	if (this.y >= g.height)

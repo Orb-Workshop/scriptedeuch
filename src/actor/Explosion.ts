@@ -61,7 +61,7 @@ export default class Explosion extends Base.Actor {
         });
     }
 
-    private getPlayerCenter(player_pawn: CSPlayerPawn): Vector3 {
+    private getPlayerCenter(player_pawn: CSPlayerPawn): Math.Vector3 {
         const CHEST_OFFSET = 50.0;
         let player_position = Math.Vector3.From(player_pawn.GetAbsOrigin());
         player_position.z += CHEST_OFFSET // Origin sits at the feet, we bring it up to the chest
@@ -70,7 +70,7 @@ export default class Explosion extends Base.Actor {
 
     private checkPlayerCollision(player_pawn: CSPlayerPawn): boolean {
         const player_center = this.getPlayerCenter(player_pawn);
-        const distance = this.position.distance(player_center);
+        const distance = Math.Vector3.From(this.position).distance(player_center);
         if (this.debug) {
             CSS.Msg(`Player Name: ${Util.GetPlayerName(player_pawn)}`);
             CSS.Msg(`Distance: ${distance}`);
@@ -80,8 +80,8 @@ export default class Explosion extends Base.Actor {
     }
 
     private handlePlayerDamage(player_pawn: CSPlayerPawn, inflictor: Entity): void {
-        const distance = this.position.distance(this.getPlayerCenter(player_pawn));
-        const easeFunction = (d) => {
+        const distance = Math.Vector3.From(this.position).distance(this.getPlayerCenter(player_pawn));
+        const easeFunction = (d: number) => {
             if (d <= this.damage_falloff) return 1.0;
             else return 1.0 - new Math.LinearEasing(this.damage_falloff, this.radius).At(d);
         }
@@ -98,13 +98,13 @@ export default class Explosion extends Base.Actor {
 
     private handlePlayerForce(player_pawn: CSPlayerPawn): void {
         const player_center = this.getPlayerCenter(player_pawn);
-        const distance = this.position.distance(player_center);
-        const easeFunction = (d) => {
+        const distance = Math.Vector3.From(this.position).distance(player_center);
+        const easeFunction = (d: number) => {
             if (d <= this.force_falloff) return 1.0;
             else return 1.0 - new Math.LinearEasing(this.force_falloff, this.radius).At(d);
         }
         const force = this.force * easeFunction(distance);
-        const force_direction = player_center.sub(this.position).normalize();
+        const force_direction = player_center.sub(Math.Vector3.From(this.position)).normalize();
 
         // TODO: come up with a better force and velocity relationship for impulse force.
 
@@ -116,7 +116,7 @@ export default class Explosion extends Base.Actor {
         }
     }
 
-    public Explode(inflictor: CSPlayerPawn = null): Explosion | void {
+    public Explode(inflictor: CSPlayerPawn | null = null): Explosion | void {
         if (this.debug) {
             CSS.DebugSphere({
                 center: this.position,
@@ -126,7 +126,7 @@ export default class Explosion extends Base.Actor {
         }
         Explosion.GetAlivePlayers().forEach((player) => {
             if (this.checkPlayerCollision(player)) {
-                this.handlePlayerDamage(player, inflictor);
+                this.handlePlayerDamage(player, inflictor as Entity);
                 this.handlePlayerForce(player);
             }
         });

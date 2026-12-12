@@ -5,7 +5,7 @@ export { default as EntityHelper } from "./EntityHelper";
 // env_shooter doesn't seem to materialize in cs2 as an entity.
 // export { default as EnvironmentShooter } from "./EnvironmentShooter";
 export { default as BaseModelEntity } from "./BaseModelEntity";
-export { default as CustomHudLayout } from "./CustomHudlayout";
+export { default as CustomHudLayout } from "./CustomHudLayout";
 export { default as EnvironmentFade } from "./EnvironmentFade";
 export { default as EnvironmentHudHint } from "./EnvironmentHudHint";
 export { default as EnvironmentParticleGlow } from "./EnvironmentParticleGlow";

@@ -1,10 +1,9 @@
 /**
    Entity Adapter for 'func_breakable'
 */
-import { Instance as CSS } from "cs_script/point_script";
 import type {
     Entity,
-    Color as ColorType,
+    EntFireOptions,
 } from "cs_script/point_script";
 import * as Util from "../util";
 import { default as EntityHelper } from "./EntityHelper";
@@ -36,23 +35,23 @@ export default class FuncBreakable extends BaseModelEntity {
     }
 
     // IO Event Inputs
-    public Break(opts = {}): void {
+    public Break(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Break", ...opts });
     }
 
-    public SetHealth(value: number, opts = {}): void {
+    public override SetHealth(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetHealth", value, ...opts });
     }
 
-    public AddHealth(value: number, opts = {}): void {
+    public AddHealth(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "AddHealth", value, ...opts });
     }
 
-    public RemoveHealth(value: number, opts = {}): void {
+    public RemoveHealth(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "RemoveHealth", value, ...opts });
     }
 
-    public SetMass(value: number, opts = {}): void {
+    public SetMass(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetMass", value, ...opts });
     }
 

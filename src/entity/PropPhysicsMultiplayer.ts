@@ -1,15 +1,10 @@
 /**
    Entity Adapter for 'prop_physics_multiplayer'
  */
-import {
-    Instance as CSS,
-    Entity,
-    Color as ColorType,
-} from "cs_script/point_script";
+import type { Entity, EntFireOptions } from "cs_script/point_script";
 import * as Util from "../util";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
-import BaseModelEntity from "./BaseModelEntity";
 import FuncBreakable from "./FuncBreakable";
 
 export const CLASSNAME = "prop_physics_multiplayer";
@@ -18,18 +13,18 @@ export default class PropPhysicsMultiplayer extends FuncBreakable {
         super(entity);
     }
 
-    public static From(e: Entity): PropPhysicsMultiplayer {
+    public static override From(e: Entity): PropPhysicsMultiplayer {
         if (!Util.CheckClass(e, CLASSNAME))
             throw new Error(`PropPhysicsMultiplayer - Classname Error: ${e?.GetClassName()}`);
         return new PropPhysicsMultiplayer(e);
     }
 
-    public static Find(r: RegExp | string): PropPhysicsMultiplayer {
+    public static override Find(r: RegExp | string): PropPhysicsMultiplayer {
         const e = EntityHelper.FindByClassStrict(CLASSNAME, r);
         return new PropPhysicsMultiplayer(e.raw);
     }
 
-    public static FindAll(r: RegExp | string): Array<PropPhysicsMultiplayer> {
+    public static override FindAll(r: RegExp | string): Array<PropPhysicsMultiplayer> {
         // Overload with each entity helper
         const es = EntityHelper.FindAllByClass(CLASSNAME, r);
         return es.map(e => new PropPhysicsMultiplayer(e.raw));
@@ -37,67 +32,67 @@ export default class PropPhysicsMultiplayer extends FuncBreakable {
 
     // IO Event Inputs
 
-    public FollowEntity(opts = {}): void {
+    public FollowEntity(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "FollowEntity", ...opts });
     }
 
-    public Skin(value: number, opts = {}): void {
+    public Skin(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Skin", value, ...opts });
     }
 
-    public Sleep(opts = {}): void {
+    public Sleep(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Sleep", ...opts });
     }
 
-    public Wake(opts = {}): void {
+    public Wake(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Wake", ...opts });
     }
 
-    public EnableMotion(opts = {}): void {
+    public EnableMotion(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableMotion", ...opts });
     }
 
-    public DisableMotion(opts = {}): void {
+    public DisableMotion(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableMotion", ...opts });
     }
 
-    public EnableGravity(opts = {}): void {
+    public EnableGravity(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableGravity", ...opts });
     }
 
-    public DisableGravity(opts = {}): void {
+    public DisableGravity(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableGravity", ...opts });
     }
 
-    public EnableDamageForces(opts = {}): void {
+    public EnableDamageForces(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableDamageForces", ...opts });
     }
 
-    public DisableDamageForces(opts = {}): void {
+    public DisableDamageForces(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableDamageForces", ...opts });
     }
 
-    public EnableShadow(opts = {}): void {
+    public EnableShadow(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "EnableShadow", ...opts });
     }
 
-    public DisableShadow(opts = {}): void {
+    public DisableShadow(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "DisableShadow", ...opts });
     }
 
-    public SetBodyGroup(value: number, opts = {}): void {
+    public SetBodyGroup(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetBodyGroup", value, ...opts });
     }
 
-    public physdamagescale(value: number, opts = {}): void {
+    public physdamagescale(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "physdamagescale", value, ...opts });
     }
 
-    public SetRenderAttribute(value: string, opts = {}): void {
+    public SetRenderAttribute(value: string, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetRenderAttribute", value, ...opts });
     }
 
-    public ClearRenderAttribute(opts = {}): void {
+    public ClearRenderAttribute(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "ClearRenderAttribute", ...opts });
     }
 

@@ -1,13 +1,11 @@
 /**
    Entity Adapter for 'BaseModelEntity'
  */
-import {
-    Instance as CSS,
+import type {
+    Color,
     Entity,
-    Color as ColorType,
 } from "cs_script/point_script";
 import * as Util from "../util";
-import { Color } from "../color";
 import EntityHelper from "./EntityHelper";
 
 
@@ -49,19 +47,19 @@ export default class BaseModelEntity extends EntityHelper {
         this.raw.SetModelScale(s);
     }
 
-    public GetModelScale(): string {
-        return this.raw.GetModelScale(s);
+    public GetModelScale(): number {
+        return this.raw.GetModelScale();
     }
 
-    public SetColor(c: ColorType): void {
+    public SetColor(c: Color): void {
         this.raw.SetColor(c);
     }
 
     public GetColor(): Color {
-        return Color.From(this.raw.GetColor());
+        return this.raw.GetColor();
     }
 
-    public Glow(color?: ColorType): void {
+    public Glow(color?: Color): void {
         this.raw.Glow(color);
     }
 

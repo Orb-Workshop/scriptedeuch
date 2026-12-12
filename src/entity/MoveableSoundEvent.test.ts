@@ -1,7 +1,5 @@
-import { Instance as CSS, Entity } from "cs_script/point_script";
-import { expect, test } from "bun:test";
-import MoveableSoundEvent from "./MoveableSoundEvent";
+import { test } from "bun:test";
 
 test("MoveableSoundEvent Init 1", () => {
-    //let o = new MoveableSoundEvent(null, null);
+    // Requires a live game instance to resolve the sound event template.
 });

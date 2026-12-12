@@ -1,10 +1,9 @@
 /**
    Entity Adapter for 'func_movelinear' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import {
+import type {
     Entity,
-    Vector as VectorType,
+    EntFireOptions,
 } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import type { ConnectOutputCallback } from "./EntityHelper";
@@ -36,35 +35,35 @@ export default class FuncMoveLinear extends BaseModelEntity {
 
     // IO Event Inputs
 
-    public Open(opts = {}): void {
+    public Open(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Open", ...opts });
     }
 
-    public Close(opts = {}): void {
+    public Close(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "Close", ...opts });
     }
 
-    public SetPosition(value: number, opts = {}): void {
+    public SetPosition(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetPosition", value, ...opts });
     }
 
-    public ResetPosition(opts = {}): void {
+    public ResetPosition(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "ResetPosition", ...opts });
     }
 
-    public SetSpeed(value: number, opts = {}): void {
+    public SetSpeed(value: number, opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetSpeed", value, ...opts });
     }
 
-    public TeleportToTarget(opts = {}): void {
+    public TeleportToTarget(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "TeleportToTarget", ...opts });
     }
 
-    public SetMoveDistanceFromStart(opts = {}): void {
+    public SetMoveDistanceFromStart(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetMoveDistanceFromStart", ...opts });
     }
 
-    public SetMoveDistanceFromEnd(opts = {}): void {
+    public SetMoveDistanceFromEnd(opts: Partial<EntFireOptions> = {}): void {
         this.FireIO({ input: "SetMoveDistanceFromEnd", ...opts });
     }
 

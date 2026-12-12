@@ -68,31 +68,31 @@ export default abstract class System {
         Instance.OnPlayerConnect
         @overload
     */
-    OnPlayerConnect(event: { player: CSPlayerController }): void { }
+    OnPlayerConnect(_event: { player: CSPlayerController }): void { }
 
     /**
         Instance.OnPlayerActivate
         @overload
     */
-    OnPlayerActivate(event: { player: CSPlayerController }): void { }
+    OnPlayerActivate(_event: { player: CSPlayerController }): void { }
 
     /**
         Instance.OnPlayerDisconnect
         @overload
     */
-    OnPlayerDisconnect(event: { playerSlot: number }): void { }
+    OnPlayerDisconnect(_event: { playerSlot: number }): void { }
 
     /**
         Instance.OnPlayerReset
         @overload
     */
-    OnPlayerReset(event: { player: CSPlayerPawn }): void { }
+    OnPlayerReset(_event: { player: CSPlayerPawn }): void { }
 
     /**
         Instance.OnPlayerTeamChanged
         @overload
     */
-    OnPlayerTeamChanged(event: { player: CSPlayerPawn, oldTeam: number }): void { }
+    OnPlayerTeamChanged(_event: { player: CSPlayerPawn, oldTeam: number }): void { }
 
     /**
         Instance.OnRoundStart
@@ -104,7 +104,7 @@ export default abstract class System {
         Instance.OnRoundEnd
         @overload
     */
-    OnRoundEnd(event: { winningTeam: number, reason: CSRoundEndReason }): void { }
+    OnRoundEnd(_event: { winningTeam: number, reason: CSRoundEndReason }): void { }
 
     /**
         Instance.OnBeginRoundRestart
@@ -116,194 +116,194 @@ export default abstract class System {
         Instance.OnBombPlantStart()
         @overload
      */
-    OnBombPlantStart(event: { planter: CSPlayerPawn }): void { }
+    OnBombPlantStart(_event: { planter: CSPlayerPawn }): void { }
 
     /**
        Instance.OnBombPlantAbort()
        @overload
     */
-    OnBombPlantAbort(event: { planter: CSPlayerPawn }): void { }
+    OnBombPlantAbort(_event: { planter: CSPlayerPawn }): void { }
 
     /**
         Instance.OnBombPlant()
         @overload
      */
-    OnBombPlant(event: { plantedC4: Entity, planter: CSPlayerPawn }): void { }
+    OnBombPlant(_event: { plantedC4: Entity, planter: CSPlayerPawn }): void { }
 
     /**
         Instance.OnBombDefuseStart()
         @overload
      */
-    OnBombDefuseStart(event: { plantedC4: Entity }): void { }
+    OnBombDefuseStart(_event: { plantedC4: Entity }): void { }
 
     /**
         Instance.OnBombDefuseAbort()
         @overload
      */
-    OnBombDefuseAbort(event: { plantedC4: Entity }): void { }
+    OnBombDefuseAbort(_event: { plantedC4: Entity }): void { }
 
     /**
         Instance.OnBombDefuse()
         @overload
      */
-    OnBombDefuse(event: BombDefuseEvent): void { }
+    OnBombDefuse(_event: BombDefuseEvent): void { }
 
     /**
        Instance.OnBombExplode()
        @overload
     */
-    OnBombExplode(event: { plantedC4: Entity }): void { }
+    OnBombExplode(_event: { plantedC4: Entity }): void { }
 
     /**
        Instance.OnHostagePickUpStart
        @overload
     */
-    OnHostagePickUpStart(event: { hostage: CSHostage }): void { }
+    OnHostagePickUpStart(_event: { hostage: CSHostage }): void { }
 
     /**
        Instance.OnHostagePickUpAbort
        @overload
     */
-    OnHostagePickUpAbort(event: { hostage: CSHostage, player: CSPlayerPawn }): void { }
+    OnHostagePickUpAbort(_event: { hostage: CSHostage, player: CSPlayerPawn }): void { }
 
     /**
        Instance.OnHostagePickUp
        @overload
     */
-    OnHostagePickUp(event: { hostage: CSHostage }): void { }
+    OnHostagePickUp(_event: { hostage: CSHostage }): void { }
 
     /**
        Instance.OnHostageDrop
        @overload
     */
-    OnHostageDrop(event: { hostage: CSHostage, dropper: CSPlayerPawn }): void { }
+    OnHostageDrop(_event: { hostage: CSHostage, dropper: CSPlayerPawn }): void { }
 
     /**
        Instance.OnHostageRescue
        @overload
     */
-    OnHostageRescue(event: { hostage: CSHostage }): void { }
+    OnHostageRescue(_event: { hostage: CSHostage }): void { }
 
     /**
        Instance.OnHostageKill
        @overload
     */
-    OnHostageKill(event: { hostage: CSHostage, attacker?: CSPlayerPawn }): void { }
+    OnHostageKill(_event: { hostage: CSHostage, attacker?: CSPlayerPawn }): void { }
 
     /**
         Instance.OnBeforePlayerDamage()
         @overload
         @deprecated
      */
-    OnBeforePlayerDamage(event: BeforePlayerDamageEvent): BeforePlayerDamageModify | { abort: true } | void { }
+    OnBeforePlayerDamage(_event: BeforePlayerDamageEvent): BeforePlayerDamageModify | { abort: true } | void { }
 
     /**
        Instance.OnModifyPlayerDamage()
        @overload
      */
-    OnModifyPlayerDamage(event: ModifyPlayerDamageEvent): ModfiyPlayerDamageResult | void { }
+    OnModifyPlayerDamage(_event: ModifyPlayerDamageEvent): ModfiyPlayerDamageResult | void { }
 
     /**
         Instance.OnPlayerDamage
         @overload
     */
-    OnPlayerDamage(event: PlayerDamageEvent): void { }
+    OnPlayerDamage(_event: PlayerDamageEvent): void { }
 
     /**
        Instance.OnPlayerKill
        @overload
     */
-    OnPlayerKill(event: { player: CSPlayerPawn, inflictor?: Entity, attacker?: Entity, weapon?: CSWeaponBase }): void { }
+    OnPlayerKill(_event: { player: CSPlayerPawn, inflictor?: Entity, attacker?: Entity, weapon?: CSWeaponBase }): void { }
 
     /**
         Instance.OnPlayerJump
         @overload
     */
-    OnPlayerJump(event: { player: CSPlayerPawn }): void { }
+    OnPlayerJump(_event: { player: CSPlayerPawn }): void { }
 
     /**
         Instance.OnPlayerLand
         @overload
     */
-    OnPlayerLand(event: { player: CSPlayerPawn }): void { }
+    OnPlayerLand(_event: { player: CSPlayerPawn }): void { }
 
     /**
         Instance.OnPlayerChat
         @overload
     */
-    OnPlayerChat(event: { player: CSPlayerController | undefined, text: string, team: number }): void { }
+    OnPlayerChat(_event: { player: CSPlayerController | undefined, text: string, team: number }): void { }
 
     /**
         Instance.OnPlayerPing
         @overload
     */
-    OnPlayerPing(event: { player: CSPlayerController, position: VectorType }): void { }
+    OnPlayerPing(_event: { player: CSPlayerController, position: VectorType }): void { }
 
     /**
        Instance.OnGunReload
        @overload
     */
-    OnGunReload(event: { weapon: CSWeaponBase }): void { }
+    OnGunReload(_event: { weapon: CSWeaponBase }): void { }
 
     /**
         Instance.OnGunFire()
         @overload
      */
-    OnGunFire(event: { weapon: CSWeaponBase }): void { }
+    OnGunFire(_event: { weapon: CSWeaponBase }): void { }
 
     /**
         Instance.OnBulletImpact()
         @overload
      */
-    OnBulletImpact(event: { weapon: CSWeaponBase, position: VectorType }): void { }
+    OnBulletImpact(_event: { weapon: CSWeaponBase, position: VectorType }): void { }
 
     /**
        Instance.OnWeaponDrop
        @overload
     */
-    OnWeaponDrop(event: { weapon: CSWeaponBase, dropper: CSPlayerPawn }): void { }
+    OnWeaponDrop(_event: { weapon: CSWeaponBase, dropper: CSPlayerPawn }): void { }
 
     /**
        Instance.OnWeaponPickup
        @overload
     */
-    OnWeaponPickup(event: { weapon: CSWeaponBase }): void { }
+    OnWeaponPickup(_event: { weapon: CSWeaponBase }): void { }
 
     /**
         Instance.OnGrenadeThrow()
         @overload
      */
-    OnGrenadeThrow(event: { weapon: CSWeaponBase, projectile: Entity }): void { }
+    OnGrenadeThrow(_event: { weapon: CSWeaponBase, projectile: Entity }): void { }
 
     /**
         Instance.OnGrenadeBounce()
         @overload
      */
-    OnGrenadeBounce(event: { projectile: Entity, bounces: number }): void { }
+    OnGrenadeBounce(_event: { projectile: Entity, bounces: number }): void { }
 
     /**
         Instance.OnKnifeAttack
         @overload
     */
-    OnKnifeAttack(event: { weapon: CSWeaponBase, attackType: CSWeaponAttackType }): void { }
+    OnKnifeAttack(_event: { weapon: CSWeaponBase, attackType: CSWeaponAttackType }): void { }
 
     /**
         Instance.OnCustomHudClicked()
         @overload
      */
-    OnCustomHudClicked(event: { player: CSPlayerController, layout: CustomHudLayout, buttonId: string }): void { }
+    OnCustomHudClicked(_event: { player: CSPlayerController, layout: CustomHudLayout, buttonId: string }): void { }
 
     /**
        Instance.OnReload({before})
        @overload
     */
-    OnScriptReloadBefore<T = void>(): T { }
+    OnScriptReloadBefore<T = void>(): T { return undefined as T; }
 
     /**
        Instance.OnReload({after})
        @overload
     */
-    OnScriptReloadAfter<T>(memory: T): void { }
+    OnScriptReloadAfter<T>(_memory: T): void { }
 
     /**
        Simpler Version of OnScriptReloadAfter

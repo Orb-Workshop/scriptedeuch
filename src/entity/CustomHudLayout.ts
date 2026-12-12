@@ -1,13 +1,9 @@
 /**
    Entity Adapter for 'custom_hud_layout' cs2 entity.
 */
-import { Instance as CSS } from "cs_script/point_script";
-import type {
-    Entity,
-} from "cs_script/point_script";
+import type { Entity } from "cs_script/point_script";
 import { default as EntityHelper } from "./EntityHelper";
 import * as Util from "../util";
-import * as Event from "../event";
 
 export const CLASSNAME = "custom_hud_layout";
 
@@ -34,11 +30,11 @@ export default class CustomHudLayout extends EntityHelper {
     }
 
     SetHasClass(panelId: string, className: string, hasClass?: boolean): void {
-	this.raw.SetHasClass(panelId, className, hasClass);
+	this.raw.SetHasClass(panelId, className, hasClass ?? false);
     }
 
     SetHasClassForPlayer(playerSlot: number, panelId: string, className: string, hasClass?: boolean): void {
-	this.raw.SetHasClassForPlayer(playerSlot, panelId, className, hasClass);
+	this.raw.SetHasClassForPlayer(playerSlot, panelId, className, hasClass ?? false);
     }
 
     SetDialogVariableString(panelId: string, variableName: string, value: string): void {

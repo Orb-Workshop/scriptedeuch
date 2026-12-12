@@ -2,9 +2,7 @@
    Effect Interface
  */
 
-interface IEffect {
+export default interface IEffect {
     tick_time: number;
     duration: number;
 }
-
-export default IEffect;
