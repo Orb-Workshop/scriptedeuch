@@ -4,7 +4,6 @@
 
  */
 export default abstract class Easing {
-    private is_inverted: boolean = false;
     private start: number;
     private end: number;
     
@@ -12,12 +11,10 @@ export default abstract class Easing {
         if (start < end) {
             this.start = start;
             this.end = end;
-            this.is_inverted = false;
         }
         else {
             this.start = end;
             this.end = start;
-            this.is_inverted = true;
         }
     }
 
@@ -46,7 +43,5 @@ export default abstract class Easing {
 
         @returns A constant of `1`. Useless abstract easing!
     */
-    abstract protected Calculate(value: number): number {
-        return 1.0;
-    }
+    protected abstract Calculate(value: number): number;
 }

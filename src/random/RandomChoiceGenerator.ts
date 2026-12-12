@@ -8,8 +8,8 @@ function shuffle<T>(array: Array<T>): void {
   while (current_index != 0) {
     const random_index = Math.floor(Math.random() * current_index);
     current_index--;
-    const tmp = array[current_index];
-    array[current_index] = array[random_index];
+    const tmp = array[current_index]!;
+    array[current_index] = array[random_index]!;
     array[random_index] = tmp;
   }
 }
@@ -26,6 +26,7 @@ export default function* RandomChoiceGenerator<T>(xs: Array<T>): Generator<T> {
 
   while(true) {
     if (xs.length <= 0) xs = refresh();
-    yield xs.pop();
+    const item = xs.pop();
+    if (item !== undefined) yield item;
   }
 }

@@ -2,7 +2,7 @@
    Generates rooms in a Grid3D.
 */
 import { BBox3 } from "../math";
-import { GridLens, SubGrid } from "../grid";
+import { SubGrid } from "../grid";
 import type { GridType } from "../grid";
 import { SeededRandomNumberGenerator } from "../random";
 
@@ -11,14 +11,18 @@ export default class RoomGeneration<T> {
     grid: GridType<T>;
     srng: SeededRandomNumberGenerator;
 
-    placed_rooms: Array<SubGrid> = [];
+    placed_rooms: Array<SubGrid<T>> = [];
 
     constructor(grid: GridType<T>, srng: SeededRandomNumberGenerator) {
 	this.grid = grid;
 	this.srng = srng;
     }
 
-    generateRoom(opts): SubGrid<T> {
+    generateRoom(opts: {
+	width?: number,
+	height?: number,
+	depth?: number,
+    }): SubGrid<T> | null {
 	const {
 	    width = 1,
 	    height = 1,

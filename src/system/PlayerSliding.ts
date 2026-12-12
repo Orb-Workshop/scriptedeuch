@@ -68,7 +68,6 @@ export default class PlayerSlidingSystem extends Base.System {
     
     
     override Think() {
-        const delta = this.GetDelta();
         GetPlayers().forEach(player => {
             if (!player.IsCrouched()) return; // Not Crouching
             const ground_normal = GetGroundNormal(player);
@@ -79,7 +78,7 @@ export default class PlayerSlidingSystem extends Base.System {
             const position = player.GetAbsOrigin();
             const ground_position = this.getPlayerGroundPosition(player);
             if (!ground_position) return;
-            const ground_offset = DefaultGroundOffset - ground_position.sub(position).magnitude();
+            const ground_offset = DefaultGroundOffset - ground_position.sub(SEMath.Vector3.From(position)).magnitude();
             position.z += ground_offset;
             CSS.Msg(`Ground Offset: ${ ground_offset }`);
 

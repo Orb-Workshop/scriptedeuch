@@ -43,9 +43,9 @@ export default class SimplexNoise {
 
     static _fill_perm(): Array<number> {
         let p = SimplexNoise.p;
-        let perm = [];
-        SimplexNoise.p.forEach((v, i) => {
-            perm.push(p[i & 255]);
+        let perm: Array<number> = [];
+        SimplexNoise.p.forEach((_v, i) => {
+            perm.push(p[i & 255]!);
         });
         return perm;
     }
@@ -54,8 +54,8 @@ export default class SimplexNoise {
     static _fill_permMod12(): Array<number> {
         let p: Array<number> = SimplexNoise.p;
         let permMod12: Array<number> = [];
-        p.forEach((v, i) => {
-            permMod12.push(p[i] % 12);
+        p.forEach((_v, i) => {
+            permMod12.push(p[i]! % 12);
         });
         return permMod12;
     }
@@ -107,9 +107,9 @@ export default class SimplexNoise {
         // Work out the hashed gradient indices of the three simplex corners
         let ii: number = i & 255;
         let jj: number = j & 255;
-        let gi0: number = permMod12[ii+perm[jj]];
-        let gi1: number = permMod12[ii+i1+perm[jj+j1]];
-        let gi2: number = permMod12[ii+1+perm[jj+1]];
+        let gi0: number = permMod12[ii+perm[jj]!]!;
+        let gi1: number = permMod12[ii+i1+perm[jj+j1]!]!;
+        let gi2: number = permMod12[ii+1+perm[jj+1]!]!;
         // Calculate the contribution from the three corners
         let t0: number = 0.5 - x0*x0-y0*y0;
         if (t0 < 0) {
@@ -117,7 +117,7 @@ export default class SimplexNoise {
         }
         else {
             t0 *= t0;
-            n0 = t0 * t0 * dot(grad3[gi0], x0, y0);
+            n0 = t0 * t0 * dot(grad3[gi0]!, x0, y0);
         }
         let t1: number = 0.5 - x1*x1-y1*y1;
         if (t1 < 0) {
@@ -125,7 +125,7 @@ export default class SimplexNoise {
         }
         else {
             t1 *= t1;
-            n1 = t1 * t1 * dot(grad3[gi1], x1, y1);
+            n1 = t1 * t1 * dot(grad3[gi1]!, x1, y1);
         }
         let t2: number = 0.5 - x2*x2-y2*y2;
         if (t2 < 0) {
@@ -133,7 +133,7 @@ export default class SimplexNoise {
         }
         else {
             t2 *= t2;
-            n2 = t2 * t2 * dot(grad3[gi2], x2, y2);
+            n2 = t2 * t2 * dot(grad3[gi2]!, x2, y2);
         }
 
         return 70.0 * (n0 + n1 + n2);

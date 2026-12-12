@@ -5,7 +5,7 @@ class Entity {
 }
 
 class PointTemplate {
-    ForceSpawn = mock((...args) => [new Entity(), new Entity()]);
+    ForceSpawn = mock((..._args) => [new Entity(), new Entity()]);
 }
 
 enum CSInputs {
@@ -30,7 +30,7 @@ mock.module("cs_script/point_script", () => {
         Instance: {
             Msg: mock((msg) => console.log(msg)),
             GetGameTime: mock(() => 0),
-            FindEntitiesByClass: mock(s => []),
+            FindEntitiesByClass: mock(_s => []),
         },
         Entity: Entity,
         CSPlayerPawn: class CSPlayerPawn {},

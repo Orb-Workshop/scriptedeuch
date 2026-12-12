@@ -4,14 +4,23 @@
 import Grid3D from "./Grid3D";
 import type GridType from "./GridType";
 
-export default class PathFinding<T> {
-    base_grid: GridType;
+export type CostFunction = (ctx: PathFinding, e1: PathElement, e2: PathElement) => number;
 
-    constructor(base_grid) {
+export interface ShortestPathsOptions {
+    x: number;
+    y: number;
+    z?: number;
+    costFunction?: CostFunction;
+}
+
+export default class PathFinding {
+    base_grid: GridType<unknown>;
+
+    constructor(base_grid: GridType<unknown>) {
 	this.base_grid = base_grid;
     }
 
-    getShortestPaths(opts): Grid3D<PathElement> {
+    getShortestPaths(opts: ShortestPathsOptions): PathResult {
 	const {
 	    x, y, z = 0,
 	    costFunction = defaultCostFunction,
@@ -20,10 +29,13 @@ export default class PathFinding<T> {
 	let starting_node = path_grid.getAt(x, y, z);
         starting_node.sentinel = 0;
         this.calculateCost(path_grid, x, y, z, costFunction);
-        let unvisited_nodes = [];
+        let unvisited_nodes: Array<PathElement> = [];
         do {
-            unvisited_nodes = path_grid.data.filter((element) => {
-                return !element.visited && element.sentinel !== null;
+            unvisited_nodes = [];
+            path_grid.forEachIndex((i, j, k) => {
+                const element = path_grid.getAt(i, j, k);
+                if (!element.visited && element.sentinel !== null)
+                    unvisited_nodes.push(element);
             });
             unvisited_nodes.forEach((element) => this.calculateCost(
                 path_grid, element.x, element.y, element.z, costFunction));
@@ -40,7 +52,7 @@ export default class PathFinding<T> {
             width: this.base_grid.width,
             height: this.base_grid.height,
             depth: this.base_grid.depth,
-            sentinel: null,
+            sentinel: null as unknown as PathElement,
         });
         g.forEachIndex((i, j, k) => {
             g.setAt(i, j, k, new PathElement({
@@ -57,12 +69,12 @@ export default class PathFinding<T> {
                           x: number,
                           y: number,
                           z: number,
-                          costFunction: (PathFinding, PathElement, PathElement) => number,
+                          costFunction: CostFunction,
                          ): void {
         let element = path_grid.getAt(x, y, z);
         element.visited = true;
 
-        const compFunction = (e1: PathElement, e2: PathElement) => {
+        const compFunction = (e1: PathElement, e2: PathElement): void => {
             if (e2.visited) return;
             let traversal_cost = (e1.sentinel ?? 0) + costFunction(this, e1, e2);
             if (e2.sentinel === null || traversal_cost <= e2.sentinel) {
@@ -71,25 +83,31 @@ export default class PathFinding<T> {
             }
         }
 
-        if (element.top() !== null)
-            compFunction(element, element.top());
-        if (element.bottom() !== null)
-            compFunction(element, element.bottom());
-        if (element.up() !== null)
-            compFunction(element, element.up());
-        if (element.right() !== null)
-            compFunction(element, element.right());
-        if (element.down() !== null)
-            compFunction(element, element.down());
-        if (element.left() !== null)
-            compFunction(element, element.left());
+        const top = element.top();
+        if (top !== null)
+            compFunction(element, top);
+        const bottom = element.bottom();
+        if (bottom !== null)
+            compFunction(element, bottom);
+        const up = element.up();
+        if (up !== null)
+            compFunction(element, up);
+        const right = element.right();
+        if (right !== null)
+            compFunction(element, right);
+        const down = element.down();
+        if (down !== null)
+            compFunction(element, down);
+        const left = element.left();
+        if (left !== null)
+            compFunction(element, left);
     }
 }
 
-class PathElement {
+export class PathElement {
     // path
-    parent?: PathElement = null; // Path Lowest Cost Parent
-    sentinel?: number = null;
+    parent: PathElement | null = null; // Path Lowest Cost Parent
+    sentinel: number | null = null;
     visited: boolean = false;
     // grid location of path element (x, y, z)
     path_grid: Grid3D<PathElement>; // Parent Grid
@@ -97,7 +115,7 @@ class PathElement {
     y: number;
     z: number;
 
-    constructor(obj = {}) {
+    constructor(obj: { path_grid: Grid3D<PathElement>; x: number; y: number; z: number }) {
         this.path_grid = obj.path_grid;
         this.x = obj.x;
         this.y = obj.y;
@@ -140,11 +158,11 @@ class PathElement {
    starting point, which is generated with
    `PathFinding.getShortestPath`.
  */
-class PathResult {
+export class PathResult {
     path_grid: Grid3D<PathElement>;
     starting_point: [number, number, number];
 
-    constructor(obj = {}) {
+    constructor(obj: { path_grid: Grid3D<PathElement>; starting_point: [number, number, number] }) {
 	this.path_grid = obj.path_grid;
 	this.starting_point = obj.starting_point;
     }
@@ -154,12 +172,13 @@ class PathResult {
 	const starting_point = this.path_grid.getAt(px, py, pz);
 	const ending_point = this.path_grid.getAt(x, y, z);
 	let current_point = ending_point;
-	let path_listing = [];
+	let path_listing: Array<PathElement> = [];
 	while(true) {
 	    path_listing.push(current_point);
 	    if (current_point === starting_point) break;
-	    if (current_point.parent === null) break;
-	    current_point = current_point.parent;
+	    const parent = current_point.parent;
+	    if (parent === null) break;
+	    current_point = parent;
 	}
 	path_listing.reverse();
 	return path_listing;
@@ -175,8 +194,7 @@ class PathResult {
 
    - Meant to be used for value grids, where the value is the cost.
  */
-function defaultCostFunction(ctx: PathFinding, e1: PathElement, e2: PathElement): number {
-    const path_grid = e1.path_grid;
+function defaultCostFunction(ctx: PathFinding, _e1: PathElement, e2: PathElement): number {
     const base_grid = ctx.base_grid;
 
     const value = base_grid.getAt(e2.x, e2.y, e2.z);

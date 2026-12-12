@@ -12,25 +12,31 @@ export default class DiffusionLimitedAggregation<T = number> {
     // Options
     cycles: number = DEFAULT_CYCLES;
     max_aggregates: number = DEFAULT_MAX_AGGREGATES;
-    fill_value: T = null;
-    filter_whitelist: Array<T> = [ 0 ];
-    seed_point: GridLens<T> = null;
+    fill_value: T = null as T;
+    filter_whitelist: Array<T> = [ 0 as T ];
+    seed_point: GridLens<T> | null = null;
     //
 
     current_aggregates: Array<GridLens<T>> = [];
-    particle: GridLens<T> = null;
+    particle: GridLens<T> | null = null;
 
-    constructor(grid: GridType, srng: SeededRandomNumberGenerator) {
+    constructor(grid: GridType<T>, srng: SeededRandomNumberGenerator) {
 	this.grid = grid;
 	this.srng = srng;
     }
 
-    process(opts): void {
+    process(opts: {
+	cycles?: number,
+	max_aggregates?: number,
+	fill_value?: T,
+	filter_whitelist?: Array<T>,
+	seed_point?: GridLens<T> | null,
+    }): void {
 	let {
 	    cycles = DEFAULT_CYCLES,
 	    max_aggregates = DEFAULT_MAX_AGGREGATES,
-	    fill_value = null,
-	    filter_whitelist = [ 0 ],
+	    fill_value = null as T,
+	    filter_whitelist = [ 0 as T ],
 	    seed_point = null,
 	} = opts;
 	this.cycles = cycles;
@@ -51,7 +57,7 @@ export default class DiffusionLimitedAggregation<T = number> {
 	this.current_aggregates.forEach((a) => a.set(fill_value));
     }
 
-    private generateParticle(opts): GridLens<T> {
+    private generateParticle(): GridLens<T> {
 	while(true) {
 	    const x = this.srng.randomInteger(0, this.grid.width-1);
 	    const y = this.srng.randomInteger(0, this.grid.height-1);
@@ -72,20 +78,20 @@ export default class DiffusionLimitedAggregation<T = number> {
 	    return true;
 
         // Check if the particle is near any aggregates
-	const checkAggregates = (p) => this.current_aggregates.find((a) => {
+	const checkAggregates = (p: GridLens<T>) => this.current_aggregates.find((a) => {
 	    return a.isEqual(p);
 	});
 
-        if (checkAggregates(this.particle.up()) ||
-            checkAggregates(this.particle.right()) ||
-            checkAggregates(this.particle.down()) ||
-            checkAggregates(this.particle.left()) ||
-	    checkAggregates(this.particle.top()) ||
-	    checkAggregates(this.particle.bottom())) {
+        if (checkAggregates(this.particle!.up()!) ||
+            checkAggregates(this.particle!.right()!) ||
+            checkAggregates(this.particle!.down()!) ||
+            checkAggregates(this.particle!.left()!) ||
+	    checkAggregates(this.particle!.top()!) ||
+	    checkAggregates(this.particle!.bottom()!)) {
 
             // Check if I can place an aggregate here, otherwise fire a new particle.
-            if (this.filter_whitelist.includes(this.particle.get())) {
-                this.current_aggregates.push(this.particle.clone());
+            if (this.filter_whitelist.includes(this.particle!.get())) {
+                this.current_aggregates.push(this.particle!.clone());
                 this.particle = null;
                 return false;
             }
@@ -105,12 +111,12 @@ export default class DiffusionLimitedAggregation<T = number> {
         };
 
         switch(this.srng.randomDistribution(distribution)) {
-            case "up": this.particle = this.particle.up(); break;
-            case "right": this.particle = this.particle.right(); break;
-            case "down": this.particle = this.particle.down(); break;
-            case "left": this.particle = this.particle.left(); break;
-	    case "top": this.particle = this.particle.top(); break;
-	    case "bottom": this.particle = this.particle.bottom(); break;
+            case "up": this.particle = this.particle!.up(); break;
+            case "right": this.particle = this.particle!.right(); break;
+            case "down": this.particle = this.particle!.down(); break;
+            case "left": this.particle = this.particle!.left(); break;
+	    case "top": this.particle = this.particle!.top(); break;
+	    case "bottom": this.particle = this.particle!.bottom(); break;
         }
         return false;
     };

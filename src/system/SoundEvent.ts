@@ -1,27 +1,23 @@
 import { Instance as CSS, CSPlayerPawn, PointTemplate } from "cs_script/point_script";
-import type {
-    CSPlayerController,
-    BaseModelEntity,
-    Entity,
-} from "cs_script/point_script";
+import type { Entity } from "cs_script/point_script";
 import { System, Default } from "../base";
 import { GetPlayerName } from "../util";
 
-function ErrorMessage(msg) {
+function ErrorMessage(msg: string) {
     CSS.Msg("Game Announcer Error: " + msg);
 }
 
 type AttachSoundToPlayerParams = {
     player_pawn: CSPlayerPawn,
     soundevent_name: string,
-    debug: boolean,
+    debug?: boolean,
 }
 
 function AttachSoundToPlayer({
     player_pawn,
     soundevent_name,
     debug = false,
-}: AttachSoundToPlayerParams = {}) {
+}: AttachSoundToPlayerParams) {
 
     if (!(player_pawn instanceof CSPlayerPawn)) {
         ErrorMessage("player_pawn is not an instance of CSPlayerPawn.");
@@ -41,8 +37,8 @@ function AttachSoundToPlayer({
         ErrorMessage("Failed to spawn soundevent...");
         return null;
     }
-    let empty_entity = soundevent_spawn[0];
-    let soundevent_entity = soundevent_spawn[1];
+    let empty_entity = soundevent_spawn[0]!;
+    let soundevent_entity = soundevent_spawn[1]!;
 
     // Slight Workaround: attempting to parent the point_soundevent
     // directly failed to work, so i'm parenting a
@@ -61,7 +57,6 @@ class PlayerSoundEventController {
     private event_listing: Array<any> = [];
     private current_sound_is_playing: boolean = false;
     private player_pawn: CSPlayerPawn;
-    private player_name: string;
     private soundevent_timeout: number;
     private debug: boolean;
 
@@ -69,9 +64,12 @@ class PlayerSoundEventController {
         player_pawn,
         soundevent_timeout = 5., // Seconds
         debug = false,
-    } = {}) {
+    }: {
+        player_pawn: CSPlayerPawn,
+        soundevent_timeout?: number,
+        debug?: boolean,
+    }) {
         this.player_pawn = player_pawn;
-        this.player_name = GetPlayerName(player_pawn);
         this.soundevent_timeout = soundevent_timeout;
         this.debug = debug;
     }
@@ -79,7 +77,10 @@ class PlayerSoundEventController {
     queueSound({
         soundevent_name,
         soundevent_entity,
-    } = {}) {
+    }: {
+        soundevent_name: string,
+        soundevent_entity: Entity,
+    }) {
         const connection_id = CSS.ConnectOutput(soundevent_entity, "OnSoundFinished", (_) => {
             this._popQueue();
             this.current_sound_is_playing = false;
@@ -88,7 +89,7 @@ class PlayerSoundEventController {
         this._pushQueue({soundevent_name, soundevent_entity});
     }
 
-    _pushQueue(obj) {
+    _pushQueue(obj: any) {
         this.event_listing.push(obj);
     }
 
@@ -128,7 +129,7 @@ class PlayerSoundEventController {
 }
 
 export default class SoundEventSystem extends System {
-    private player_listing: Map<string, PlayerSoundEventController> = new Map();
+    private player_listing: Map<CSPlayerPawn, PlayerSoundEventController> = new Map();
     private soundevent_timeout: number;
     private debug: boolean;
 
@@ -136,6 +137,10 @@ export default class SoundEventSystem extends System {
         tick_rate = 128.,
         soundevent_timeout = 5., // Seconds
         debug = false,
+    }: {
+        tick_rate?: number,
+        soundevent_timeout?: number,
+        debug?: boolean,
     } = {}) {
         super();
         this.SetTick(tick_rate);
@@ -164,7 +169,7 @@ export default class SoundEventSystem extends System {
         }
     }
 
-    private queueSoundToPlayer(obj) {
+    private queueSoundToPlayer(obj: any) {
         obj = obj || {};
         const {
             player_pawn,
@@ -176,21 +181,16 @@ export default class SoundEventSystem extends System {
         event_controller.queueSound({soundevent_entity, soundevent_name});
     }
 
-    private _getPlayer(player_pawn) {
+    private _getPlayer(player_pawn: CSPlayerPawn): PlayerSoundEventController {
         if (!this.player_listing.has(player_pawn))
             this.player_listing.set(player_pawn, new PlayerSoundEventController(
                 {player_pawn, soundevent_timeout: this.soundevent_timeout}));
-        return this.player_listing.get(player_pawn);
-    }
-
-    private _hasPlayer(player_pawn) {
-        return this.player_listing.has(player_pawn);
+        return this.player_listing.get(player_pawn)!;
     }
 
     private _cleanup() {
         for (const player_pawn of this.player_listing.keys()) {
-            if (!(player_pawn instanceof CSPlayerPawn) &&
-	        !player_pawn.IsValid()) {
+            if (!player_pawn.IsValid()) {
 	        this.player_listing.delete(player_pawn);
             }
         }

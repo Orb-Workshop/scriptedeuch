@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { test } from "bun:test";
 import { Grid3D, Display2D } from "../grid";
 import { SeededRandomNumberGenerator } from "../random";
 import RoomGeneration from "./RoomGeneration";
@@ -11,7 +11,7 @@ test("Room Generation Init 1", () => {
 	width: 2,
 	height: 2,
     });
-    room.forEachGlobalIndex((i, j, k) => {
+    room!.forEachGlobalIndex((i, j, k) => {
 	g.setAt(i, j, k, 1);
     });
 
@@ -28,7 +28,7 @@ test("Room Generation Init 2", () => {
 	    width: 3,
 	    height: 2,
 	});
-	room.forEachGlobalIndex((i, j, k) => {
+	room!.forEachGlobalIndex((i, j, k) => {
 	    g.setAt(i, j, k, ii);
 	});
     }
@@ -47,7 +47,7 @@ test("Room Generation Init 3", () => {
 	    height: srng.randomInteger(2, 10),
 	});
 	if (room !== null)
-	    room.forEachGlobalIndex((i, j, k) => {
+	    room!.forEachGlobalIndex((i, j, k) => {
 		g.setAt(i, j, k, ii);
 	    });
 	else

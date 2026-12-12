@@ -1,11 +1,12 @@
 /**
    Grid Utility Functions
 */
+import type Grid3D from "./Grid3D";
 
 /**
    Displays given Z-depth of a 3D Grid as a slice. Default z=0.
  */
-export function Display2D(g: Grid3D, z: number = 0): void {
+export function Display2D(g: Grid3D<unknown>, z: number = 0): void {
     for (let j = g.height-1; j >= 0; j--) {
 	let line = "";
 	for (let i = 0; i < g.width; i++) {

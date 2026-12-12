@@ -2,7 +2,6 @@ import { expect, test } from "bun:test";
 import { UniqueGen, range } from "./index";
 
 test("UniqueGen Test", () => {
-    const g = UniqueGen("Test-");
     const gen = UniqueGen("Test-");
 
     const unique0 = gen();

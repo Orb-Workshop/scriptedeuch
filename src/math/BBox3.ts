@@ -20,7 +20,7 @@ export default class BBox3 {
         this.d = d;
     }
 
-    static From(obj = {}): BBox3 {
+    static From(obj: { x?: number; y?: number; z?: number; w?: number; h?: number; d?: number } = {}): BBox3 {
 	return new BBox3(obj.x, obj.y, obj.z,
 			 obj.w, obj.h, obj.d);
     }
@@ -34,7 +34,7 @@ export default class BBox3 {
     /**
        Scale the BBox3 to `x`, `y`, `z`.
      */
-    scale(x: number, y?: number, z?: number = 1): BBox3 {
+    scale(x: number, y?: number, z?: number): BBox3 {
 	y = y ?? x;
         z = z ?? x;
 	return new BBox3(

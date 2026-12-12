@@ -75,7 +75,7 @@ export default class Vector3 implements VectorType {
         return this.sub(v).magnitude();
     }
 
-    equals(v): boolean {
+    equals(v: Vector3): boolean {
         return this.x === v.x && this.y === v.y && this.z === v.z;
     }
 

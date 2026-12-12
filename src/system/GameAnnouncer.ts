@@ -1,10 +1,6 @@
 import { Instance as CSS } from "cs_script/point_script";
 import type {
-    CSPlayerController,
     CSPlayerPawn,
-    PointTemplate,
-    BaseModelEntity,
-    Entity,
 } from "cs_script/point_script";
 import { System } from "../base";
 import { GetPlayerName } from "../util";
@@ -23,12 +19,15 @@ export default class GameAnnouncer extends System {
     constructor({
         callback,
         kill_award_interval = 5.0, // Seconds,
+    }: {
+        callback?: Function,
+        kill_award_interval?: number,
     } = {}) {
         super();
-        this.callback = callback;
         this.kill_award_interval = kill_award_interval;
 
-        if (this.callback === undefined) throw new Error("No callback provided");
+        if (callback === undefined) throw new Error("No callback provided");
+        this.callback = callback;
     }
 
     override OnActivate() {
@@ -37,6 +36,7 @@ export default class GameAnnouncer extends System {
 
     _resetPlayer(player_pawn: CSPlayerPawn) {
         const player_name = GetPlayerName(player_pawn);
+        if (player_name === null) return;
         this.player_listing[player_name] = {
             kills_since_death: 0,        // Killing Sprees
             kills_since_interval: 0,     // Multi-Kill
@@ -128,7 +128,7 @@ export default class GameAnnouncer extends System {
         this._resetPlayer(player_pawn);
     }
 
-    override OnPlayerKill(event) {
+    override OnPlayerKill(event: any) {
         const player_pawn_attacker = event.attacker;
         const player_pawn_death = event.player;
         const weapon_base = event.weapon;

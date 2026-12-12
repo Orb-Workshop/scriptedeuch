@@ -53,23 +53,23 @@ export default class SeededRandomNumberGenerator {
     private hashed_seed: Array<number>;
     private generator: () => number;
     
-    constructor(seed: string = RandomSeed(), options = {}) {
+    constructor(seed: string = RandomSeed(), options: { total_distribution?: number } = {}) {
         this.total_distribution = options.total_distribution || DEFAULT_TOTAL_DISTRIBUTION;
 
         // Create cyrb128 state:
         this.seed = seed;
         this.hashed_seed = cyrb128(this.seed);
         // Four 32-bit component hashes provide the seed for sfc32.
-        this.generator = sfc32(this.hashed_seed[0], this.hashed_seed[1],
-			       this.hashed_seed[2], this.hashed_seed[3]);
+        this.generator = sfc32(this.hashed_seed[0]!, this.hashed_seed[1]!,
+			       this.hashed_seed[2]!, this.hashed_seed[3]!);
     }
 
-    _getDistribution(tupl, norm_factor) {
+    _getDistribution(tupl: Array<[any, number]>, norm_factor: number) {
         let dist = [];
         let cstart = 0;
         for (let i = 0; i < tupl.length; i++) {
-            let value =   tupl[i][0];
-            let percent = tupl[i][1];
+            let value =   tupl[i]![0];
+            let percent = tupl[i]![1];
             let cend =    cstart + (percent * norm_factor);
             dist.push([cstart, cend, value]);
             cstart = cend;
@@ -99,7 +99,7 @@ export default class SeededRandomNumberGenerator {
       ```
     */
     randomDistribution(o: Object): string {
-        let tupl = [];
+        let tupl: Array<[any, number]> = [];
         for (const [k, v] of Object.entries(o)) {
             if (v && v > 0) tupl.push([k, v]);
         }
@@ -111,10 +111,10 @@ export default class SeededRandomNumberGenerator {
         const distribution = this._getDistribution(tupl, norm_factor);
         const rpos: number = this.generator() * this.total_distribution;
         return distribution.find((tupl) => {
-            const cstart: number = tupl[0];
-            const cend: number = tupl[1];
+            const cstart: number = tupl![0];
+            const cend: number = tupl![1];
             return (rpos >= cstart && rpos <= cend); 
-        })[2];
+        })![2] as string;
     }
 
     /**
@@ -152,7 +152,7 @@ export default class SeededRandomNumberGenerator {
     */
     randomChoice<T = any>(array: Array<T>, bDelete: boolean = false): T | null {
         const idx: number = this.randomInteger(0, array.length-1);
-        let result: T = array[idx];
+        let result: T = array[idx]!;
         if (bDelete) array.splice(idx, 1);
         return (result !== undefined) ? result : null;
     }
@@ -193,8 +193,8 @@ export default class SeededRandomNumberGenerator {
         while (cIdx !== 0) {
             let rIdx = this.randomInteger(0, cIdx);
             cIdx -= 1;
-            let swp = a[cIdx];
-            a[cIdx] = a[rIdx];
+            let swp = a[cIdx]!;
+            a[cIdx] = a[rIdx]!;
             a[rIdx] = swp;
         }
         return a;

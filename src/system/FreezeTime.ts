@@ -68,7 +68,7 @@ function AutoMount(): FreezeTimeSystem {
     if (!Mount.HasSystem(SystemName)) {
         Mount.Register(SystemName, new FreezeTimeSystem());
     }
-    return Mount.GetSystem(SystemName);
+    return Mount.GetSystem(SystemName) as FreezeTimeSystem;
 }
 
 export function GetElapsedRoundTime(): number {

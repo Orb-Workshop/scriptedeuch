@@ -11,6 +11,7 @@ test("Voronoi Init 1", () => {
     ]);
     expect(v.isComputed()).toBe(true);
     let edges = v.getCompleteEdges();
-    expect(edges.length).toBe(1);
-    expect(edges[0].edge_segment.midpoint()).toEqual(new Point2(300, 300));
+    expect(edges).not.toBeNull();
+    expect(edges!.length).toBe(1);
+    expect(edges![0]!.edge_segment.midpoint()).toEqual(new Point2(300, 300));
 });

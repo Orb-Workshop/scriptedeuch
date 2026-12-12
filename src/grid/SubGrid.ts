@@ -9,8 +9,8 @@ import SubView from "./SubView";
 import type GridType from "./GridType";
 import type Grid3D from "./Grid3D";
 
-export default class SubGrid<T = number> implements GridType {
-    parent: Grid3D;
+export default class SubGrid<T = number> implements GridType<T> {
+    parent: Grid3D<T>;
 
     x: number;
     y: number;
@@ -20,7 +20,15 @@ export default class SubGrid<T = number> implements GridType {
     height: number;
     depth: number;
 
-    constructor(obj = {}) {
+    constructor(obj: {
+        parent: Grid3D<T>;
+        x: number;
+        y: number;
+        z?: number;
+        width?: number;
+        height?: number;
+        depth?: number;
+    }) {
         this.parent = obj.parent;
         this.x = obj.x;
         this.y = obj.y;
@@ -47,7 +55,7 @@ export default class SubGrid<T = number> implements GridType {
 			  value);
     }
 
-    hasAt(i: number, j: number, k: number): boolean {
+    hasAt(i: number, j: number, k: number = 0): boolean {
 	return this.parent.hasAt(i + this.x,
 				 j + this.y,
 				 k + this.z);
@@ -63,7 +71,7 @@ export default class SubGrid<T = number> implements GridType {
        Returns true if a SubGrid with the given attributes will fit
        within the current SubGrid
      */
-    fitsSubGrid(opts): boolean {
+    fitsSubGrid(opts: { x?: number; y?: number; z?: number; width?: number; height?: number; depth?: number }): boolean {
         const {
             x = 0,
             y = 0,
@@ -124,7 +132,7 @@ export default class SubGrid<T = number> implements GridType {
         });
     }
 
-    subGrid(opts): SubGrid<T> {
+    subGrid(opts: { x?: number; y?: number; z?: number; width?: number; height?: number; depth?: number }): SubGrid<T> {
 	const {
 	    x = 0,
 	    y = 0,
@@ -155,8 +163,8 @@ export default class SubGrid<T = number> implements GridType {
 
       TODO: make sure it can fit in the new owner's grid
      */
-    setOwner(owner: GridType<T>): SubGrid<T> {
-	return new SubGrid({
+    setOwner(owner: Grid3D<T>): SubGrid<T> {
+	return new SubGrid<T>({
 	    parent: owner,
 	    x: this.x,
 	    y: this.y,
@@ -189,7 +197,6 @@ export default class SubGrid<T = number> implements GridType {
     lensFromIndex(idx: number): GridLens<T> {
 	const w = this.width;
 	const h = this.height;
-	const d = this.depth;
 	let v = Math.floor(idx);
 
 	const z = Math.floor(v / (w * h));

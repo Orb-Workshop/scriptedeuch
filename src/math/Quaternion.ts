@@ -1,7 +1,6 @@
 /**
    Quaternion Implementation
 */
-import { default as QAngle } from "./QAngle";
 import { default as Vector } from "./Vector3";
 
 export interface QuaternionType {
@@ -82,7 +81,7 @@ export default class Quaternion implements QuaternionType {
         );
     }
     
-    dot(q: Quaternion): Quaternion {
+    dot(q: Quaternion): number {
         let result = 0;
         
         result += this.w * q.w;

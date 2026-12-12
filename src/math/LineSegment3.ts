@@ -56,9 +56,9 @@ export default class LineSegment3 {
 
         const point_distance = this.distance() * norm;
         const unit_vector = this.direction();
-        const unit_x = unit_vector[0];
-        const unit_y = unit_vector[1];
-        const unit_z = unit_vector[2];
+        const unit_x = unit_vector.x;
+        const unit_y = unit_vector.y;
+        const unit_z = unit_vector.z;
         return new Point3(a.x + unit_x * point_distance,
 		          a.y + unit_y * point_distance,
                           a.z + unit_z * point_distance);

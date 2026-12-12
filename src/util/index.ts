@@ -8,7 +8,7 @@ import {
 
 /** Returns a deep copy of the provided object, `o`.
  */
-export function DeepCopy(o) {
+export function DeepCopy(o: any) {
     return JSON.parse(JSON.stringify(o));
 }
 
@@ -17,7 +17,7 @@ export function GetPlayerName(player_pawn: CSPlayerPawn): string | null {
     if (!(player_pawn instanceof CSPlayerPawn) ||
         !player_pawn.IsValid())
         return null;
-    const player_controller = player_pawn.GetOriginalPlayerController();
+    const player_controller = player_pawn.GetPlayerController();
     if (!(player_controller instanceof CSPlayerController) ||
         !player_controller.IsValid())
         return null;
@@ -30,7 +30,7 @@ export function Memoize(func: Function) {
     return (...args: any) => {
         const key = new Array(args);
         if(!cache.has(key)){
-	    const result = func.apply(this, args)
+	    const result = func.apply(null, args)
             cache.set(key, result);
 	    return result;
         }
@@ -39,7 +39,14 @@ export function Memoize(func: Function) {
 }
 
 /** Generate an 'AddOutput' line for IO Events. */
-export function GenerateAddOutput(opts) {
+export function GenerateAddOutput(opts: {
+    output_name: string,
+    target_name: string,
+    input_name: string,
+    parameter?: string,
+    delay?: number,
+    max?: number,
+}) {
     const {
         output_name,
         target_name,
@@ -85,7 +92,7 @@ export function AllPlayers(): Array<CSPlayerPawn> {
 
      - the full range is inclusive, in python the end is exclusive.
  */
-export function range(a, b) {
+export function range(a: number, b?: number) {
     const size = Math.floor(Math.abs(a - (b ?? 0)));
     let start_at = 0;
     if (b === undefined) {

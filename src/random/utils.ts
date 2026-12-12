@@ -20,7 +20,7 @@ export function RandomWord(): string {
         "Yankee", "Zulu",
     ];
     let random_index = RandomInteger(word_array.length-1);
-    return word_array[random_index];
+    return word_array[random_index]!;
 }
 
 export function RandomSeed(): string {

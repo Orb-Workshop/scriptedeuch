@@ -22,16 +22,12 @@ import {
     Math,
 
     // Grid Data Structure with data manipulation tools (SubGrid, GridLens, SubView)
-    Grid,
 
     // Randomness, seeded and unseeded.
-    Random,
 
     // Noise library, Simplex Noise
-    Noise,
 
     // Procedural Generation
-    Procgen,
 
     // Utility Functions
     Util,
@@ -44,21 +40,14 @@ const soundEventSystem = Mount.Register(
     "SoundEvents",
     new System.SoundEvent({ debug: false }));
 
-const gameAnnouncerSystem = Mount.Register(
+Mount.Register(
     "GameAnnouncer",
-    new System.GameAnnouncer({callback:(obj) => {
-        let {player_pawn, player_stats} = obj;
-        let {kills_with_same_weapon = 0,
-             killing_spree_weapon_name = null,
-             kills_since_interval = 0,
-             kills_since_death = 0,
-             enemy_killed = null, // CSPlayerPawn, last enemy killed (or teammate)
-             enemy_had_killing_spree = false,
-             enemy_was_teammate = false} = player_stats;
+    new System.GameAnnouncer({callback:(obj: any) => {
+        let {player_pawn} = obj;
 
         CSS.Msg("Player Name: " + Util.GetPlayerName(player_pawn));
-        CSS.Msg("Player Stats: " + JSON.stringify(player_stats));
-        soundEventSystem.PlaySoundToPlayer(player_pawn, "Vote.Passed", true);
+        CSS.Msg("Player Stats: " + JSON.stringify(obj.player_stats));
+        (soundEventSystem as System.SoundEvent).PlaySoundToPlayer(player_pawn, "Vote.Passed", true);
     }}));
 
 Mount.Register("HealthRegen", new System.PlayerHealthRegeneration());
@@ -66,11 +55,11 @@ Mount.Register("HealthRegen", new System.PlayerHealthRegeneration());
 //    point_script_targetname: "main.script"
 //}));
 
-let Projectile = new Actor.Projectile({fizzle_delay: 1});
+new Actor.Projectile({fizzle_delay: 1});
 
 
 let idx = 0;
-let TimedEvent = new Base.ThinkTask((inst) => {
+new Base.ThinkTask((inst) => {
     Base.ThinkTask.SendMessage("Echo", {
         data: "Some Data",
         idx: idx++,
@@ -78,7 +67,7 @@ let TimedEvent = new Base.ThinkTask((inst) => {
         delta: inst.GetDelta(),
     });
 }, 5);
-let TimedEvent2 = new Base.ThinkTask((inst) => {
+new Base.ThinkTask((inst) => {
     Base.ThinkTask.SendMessage("Echo", {
         data: "Some Data2",
         idx: idx++,
@@ -97,7 +86,7 @@ try {
     //const echo = (msg) => sender.Send("echo", msg);
     //echo("Hello World!");
 } catch(e) {
-    CSS.Msg(`Error Events: ${e.toString()}`);
+    CSS.Msg(`Error Events: ${(e as Error).toString()}`);
 }
 
 
@@ -107,11 +96,11 @@ class GlockShot extends Base.System {
         super();
     }
 
-    override OnGunFire(event) {
+    override OnGunFire(event: any) {
         const weapon_base = event.weapon;
         const class_name = weapon_base?.GetClassName();
         if (class_name !== "weapon_glock") return;
-        let projectile = Actor.Projectile.FromWeapon(weapon_base, {
+        Actor.Projectile.FromWeapon(weapon_base, {
             damage: 150,
             speed: 2_000,
             disable_gravity: true,
@@ -123,9 +112,9 @@ class GlockShot extends Base.System {
 Mount.Register("GlockShot", new GlockShot());
 
 // TODO: Offer anonymous class helpers to quickly spinup system event listeners.
-class InvincibilityTest extends Base.System {
+export class InvincibilityTest extends Base.System {
     constructor() { super(); }
-    override OnPlayerReset(event) {
+    override OnPlayerReset(event: any) {
         const player_pawn = event.player;
         const player_name = Util.GetPlayerName(player_pawn);
         if (player_name !== "ORB-NRG") return;
@@ -135,9 +124,9 @@ class InvincibilityTest extends Base.System {
 }
 //Mount.Register("InvincibilityTest", new InvincibilityTest());
 
-let InvincibilityEcho = new Base.MessageTask((key, data, inst) => {
+export const InvincibilityEcho = new Base.MessageTask((key, data, _inst) => {
     if (key == Actor.PlayerInvincibility.Tag) {
-        const { event_name, event_data } = data;
+        const { event_name } = data;
         CSS.Msg(`Invincibility - ${event_name}`);
     }
 });
@@ -149,8 +138,8 @@ CSS.OnScriptInput("Explosion", ({ activator, caller }) => {
     let explosion = new Actor.Explosion({
         position,
         debug: false,
-    }).Explode(inflictor);
-    explosion.Remove();
+    }).Explode(inflictor as any);
+    (explosion as any)?.Remove();
 });
 
 function Init() {
@@ -168,18 +157,18 @@ function Init() {
 
 const PlayerMountEventSender = new Event.Sender(Actor.PlayerMount.Tag);
 function InitPlayerMount(): void {
-    CSS.FindEntitiesByClass("player").forEach(p => { p.mounted = false });
+    CSS.FindEntitiesByClass("player").forEach(p => { (p as any).mounted = false });
 
     const button = Entity.FuncButton.Find("scriptedeuch.mount_button_use");
     button.OnPressed(({ activator }) => {
-        const player = activator;
+        const player = activator as any;
         if (Actor.PlayerMount.IsMounted(player)) {
             PlayerMountEventSender.Send("UnMountPlayer", { player });
         }
         else {
-            const mount_entity = Entity.PropDynamic.Find("scriptedeuch.magic_broom");
+            const mount_entity = Entity.PropDynamic.Find("scriptedeuch.magic_broom") as any;
             const mount_offset = Math.Vector3.Zero;
-            const player_mount = new Actor.PlayerMount(player, { mount_entity, mount_offset });
+            new Actor.PlayerMount(player, { mount_entity, mount_offset });
         }
         CSS.Msg("Button Pressed");
     });
@@ -208,10 +197,10 @@ try {
     });
 }
 catch(e) {
-    CSS.Msg("Error: " + e.toString());
+    CSS.Msg("Error: " + (e as Error).toString());
 }
 
-const FreezeTime = Mount.Register("FreezeTime", new System.FreezeTime());
+Mount.Register("FreezeTime", new System.FreezeTime());
 new Base.ThinkTask(() => {
     //CSS.Msg(`Elapsed Freeze Time: ${FreezeTime.GetElapsedFreezeTime()}`);
     //CSS.Msg(`Elapsed Round Time: ${FreezeTime.GetElapsedRoundTime()}`);
@@ -220,14 +209,18 @@ new Base.ThinkTask(() => {
 //
 // HUD Layout System
 //
-class Hud extends Base.System {
+export class Hud extends Base.System {
     constructor() {
 	super();
     }
 
-    override OnRoundStart(event): void {
+    override OnRoundStart(): void {
 	const hud_layout = Entity.CustomHudLayout.Find("test_hud_layout");
-	Util.AllPlayers().forEach(p => hud_layout.SetHasClassForPlayer(p.GetPlayerSlot(), "dialog", "Dismissed", false))
+	Util.AllPlayers().forEach(p => {
+	    const slot = p.GetPlayerController()?.GetPlayerSlot();
+	    if (slot === undefined) return;
+	    hud_layout.SetHasClassForPlayer(slot, "dialog", "Dismissed", false);
+	});
     }
 }
 

@@ -1,16 +1,13 @@
 import {
     Instance as CSS,
-    PointTemplate,
 } from "cs_script/point_script";
+import type { PointTemplate } from "cs_script/point_script";
 import { System, Default } from "../base";
-import { GetPlayerName } from "../util";
-import { default as Vector } from "../math/Vector3";
-import QAngle from "../math/QAngle";
 
 export default class DialogSystem extends System {
     private dialog_listing: Array<Dialog> = [];
 
-    constructor(opts = {}) {
+    constructor(_opts: any = {}) {
         super();
     }
 
@@ -18,7 +15,7 @@ export default class DialogSystem extends System {
         CSS.Msg("Dialog System Activated!");
     }
 
-    public CreateDialog(opts = {}): Dialog {
+    public CreateDialog(opts: any = {}): Dialog {
         const dialog = new Dialog(opts);
         this.dialog_listing.push(dialog);
         return dialog;
@@ -35,11 +32,7 @@ class Dialog {
     public fields: Array<DialogField> = [];
     public cleanup: boolean = false;
 
-    constructor({
-        position = Vector.Zero,
-        rotation = QAngle.Zero,
-    } = {}) {
-
+    constructor(_opts: any = {}) {
     }
 
     public AddTextField(msg: string, opts: TextFieldOptions = {}) {
@@ -47,7 +40,7 @@ class Dialog {
         this.fields.push(new Text(msg, opts))
     }
 
-    public AddClickableTextField(msg: string, callback, opts: TextFieldOptions = {}) {
+    public AddClickableTextField(_msg: string, _callback: any, opts: TextFieldOptions = {}) {
         opts.template = opts.template ?? Default.DialogTemplate();
     }
 
@@ -73,23 +66,13 @@ class DialogField {
 }
 
 class Text extends DialogField {
-    private template: PointTemplate;
-
-    constructor(msg, {
-        template = Default.DialogTemplate(),
-    } = {}) {
+    constructor(_msg: string, _opts: TextFieldOptions = {}) {
         super();
-        this.template = template;
     }
 }
 
-class ClickableText extends DialogField {
-    private template: PointTemplate;
-
-    constructor(msg, {
-        template = Default.DialogTemplate(),
-    } = {}) {
+export class ClickableText extends DialogField {
+    constructor(_msg: string, _opts: TextFieldOptions = {}) {
         super();
-        this.template = template;
     }
 }

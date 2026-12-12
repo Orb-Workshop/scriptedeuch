@@ -1,8 +1,8 @@
 import {
     Instance as CSS,
     CSPlayerPawn,
-    Color,
 } from "cs_script/point_script";
+import type { Color } from "cs_script/point_script";
 import { System } from "../base";
 import { RandomChoiceGenerator } from "../random";
 import { GenerateAddOutput } from "../util";
@@ -52,7 +52,14 @@ export default class PlayerModelChangerSystem extends System {
             {r: 100, g: 120,  b: 255},
             {r: 120, g: 120,  b: 255},
         ],
-    } = {}) {
+    }: {
+        point_script_targetname?: string;
+        script_input_name?: string;
+        t_models?: Array<string>;
+        t_colors?: Array<Color>;
+        ct_models?: Array<string>;
+        ct_colors?: Array<Color>;
+    }) {
         super();
         if (point_script_targetname === undefined) throw new Error("Require 'point_script_targetname'");
         this.point_script_targetname = point_script_targetname;
@@ -118,7 +125,7 @@ export default class PlayerModelChangerSystem extends System {
         }
     }
 
-    override OnPlayerReset(event) {
+    override OnPlayerReset(event: { player: CSPlayerPawn }) {
         const player_pawn = event.player;
         this.handlePlayerModel(player_pawn);
         this.handlePlayerColor(player_pawn);

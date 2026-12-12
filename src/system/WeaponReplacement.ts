@@ -1,6 +1,6 @@
 import {
     Instance as CSS, CSPlayerPawn,
-    CSWeaponBase, CSWeaponData,
+    CSWeaponBase,
     CSGearSlot,
 } from "cs_script/point_script";
 import { System } from "../base";
@@ -24,6 +24,11 @@ export default class WeaponReplacementSystem extends System {
         secondary = {},
         melee = {},
         tick_rate = 8.,
+    }: {
+        primary?: Dict,
+        secondary?: Dict,
+        melee?: Dict,
+        tick_rate?: number,
     }) {
         super();
         this.SetTick(tick_rate);
@@ -43,7 +48,7 @@ export default class WeaponReplacementSystem extends System {
         if (!weapon_name) return;
         const replacement_weapon = this.primary[weapon_name];
         if (!replacement_weapon) return;
-        weapon_primary.Remove();
+        weapon_primary!.Remove();
         player_pawn.GiveNamedItem(replacement_weapon, true);
     }
 
@@ -54,7 +59,7 @@ export default class WeaponReplacementSystem extends System {
         if (!weapon_name) return;
         const replacement_weapon = this.secondary[weapon_name];
         if (!replacement_weapon) return;
-        weapon_secondary.Remove();
+        weapon_secondary!.Remove();
         player_pawn.GiveNamedItem(replacement_weapon, true);
     }
 
@@ -65,7 +70,7 @@ export default class WeaponReplacementSystem extends System {
         if (!weapon_name) return;
         const replacement_weapon = this.melee[weapon_name];
         if (!replacement_weapon) return;
-        weapon_melee.Remove();
+        weapon_melee!.Remove();
         player_pawn.GiveNamedItem(replacement_weapon, true);
     }
     
@@ -80,7 +85,7 @@ export default class WeaponReplacementSystem extends System {
         players.forEach(player_pawn => this.ReplaceWeapons(player_pawn))
     }
 
-    override OnPlayerReset(event) {
+    override OnPlayerReset(event: { player: CSPlayerPawn }) {
         const player_pawn: CSPlayerPawn = event.player;
         this.ReplaceWeapons(player_pawn);
     }

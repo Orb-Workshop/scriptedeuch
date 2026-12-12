@@ -1,5 +1,4 @@
 import {
-    Instance as CSS,
     CSInputs,
 } from "cs_script/point_script";
 import * as Base from "../base";
@@ -16,15 +15,16 @@ export default class DoubleJumpSystem extends Base.System {
 
     override Think(): void {
         Util.AllPlayers().forEach((player) => {
+            const p = player as any;
             if (player.GetGroundEntity()) {
-                player.is_double_jump_ready = false;
-                player.is_double_jump_used = false;
+                p.is_double_jump_ready = false;
+                p.is_double_jump_used = false;
                 return;
             }
             if (!player.WasInputJustPressed(CSInputs.JUMP)) return;
-            if (player.is_double_jump_used) return;
-            if (!player.is_double_jump_ready) {
-                player.is_double_jump_ready = true;
+            if (p.is_double_jump_used) return;
+            if (!p.is_double_jump_ready) {
+                p.is_double_jump_ready = true;
                 return;
             }
             
@@ -32,7 +32,7 @@ export default class DoubleJumpSystem extends Base.System {
             velocity.z += this.jump_velocity;
             
             player.Teleport({ velocity });
-            player.is_double_jump_used = true;
+            p.is_double_jump_used = true;
         });
     }
 }

@@ -34,8 +34,6 @@ import { Instance as CSS } from "cs_script/point_script";
 import type {
     BombDefuseEvent,
     BombPlantEvent,
-    CSDamageFlags,
-    CSDamageTypes,
     CSGrenadeProjectileBase,
     CSHostage,
     CSPlantedC4,
@@ -95,7 +93,7 @@ export default class Mount {
     /** @returns `Base.System` registered as `name`, or `null` */
     public static GetSystem(name: string): System | null {
         const mount = Mount.instance;
-        return mount.system_listing.get(name);
+        return mount.system_listing.get(name) ?? null;
     }
 
     /** Iterate over each system with callback, `f`.  */
@@ -106,7 +104,7 @@ export default class Mount {
     }
 
     /** Iterate over each enabled system with callback, `f`. */
-    private forEachEnabledSystem(f: (system: System) => void) {
+    private forEachEnabledSystem(f: (system: System, key: string) => void) {
         this.forEachSystem((system, key) => {
             if (system.IsSystemEnabled()) f(system, key);
         });
@@ -153,13 +151,13 @@ export default class Mount {
             this.forEachEnabledSystem((system) => system.OnPlayerTeamChanged(event));
         });
         CSS.OnRoundStart(() => {
-            this.forEachEnabledSystem((system) => system.OnRoundStart(event));
+            this.forEachEnabledSystem((system) => system.OnRoundStart());
         });
         CSS.OnRoundEnd((event: { winningTeam: number, reason: CSRoundEndReason }) => {
             this.forEachEnabledSystem((system) => system.OnRoundEnd(event));
         });
         CSS.OnBeginRoundRestart(() => {
-            this.forEachEnabledSystem((system) => system.OnBeginRoundRestart(event));
+            this.forEachEnabledSystem((system) => system.OnBeginRoundRestart());
         });
         CSS.OnBombPlantStart((event: { planter: CSPlayerPawn }) => {
             this.forEachEnabledSystem((system) => system.OnBombPlantStart(event));
@@ -215,7 +213,7 @@ export default class Mount {
             this.forEachEnabledSystem((system) => system.OnPlayerLand(event));
         });
         CSS.OnPlayerChat((event: { player?: CSPlayerController, text: string, team: number }) => {
-            this.forEachEnabledSystem((system) => system.OnPlayerChat(event));
+            this.forEachEnabledSystem((system) => system.OnPlayerChat(event as { player: CSPlayerController, text: string, team: number }));
         });
         CSS.OnPlayerPing((event: { player: CSPlayerController, position: Vector }) => {
             this.forEachEnabledSystem((system) => system.OnPlayerPing(event));
@@ -252,18 +250,18 @@ export default class Mount {
         // OnScriptReload functionality is split up into separate overrides
         // System.OnScriptReloadBefore(...) and System.OnScriptReloadAfter(...)
         // The memory reload functionality works with individual registered systems.
-        const system_memory_store = {};
+        const system_memory_store: Record<string, string> = {};
         CSS.OnScriptReload({
             before: () => {
                 this.forEachEnabledSystem((system, key) => {
                     const memory = system.OnScriptReloadBefore() ?? null;
-                    system_memory_store[key] = JSON.stringify(memory);
+                    system_memory_store[key] = JSON.stringify(memory) ?? "null";
                 });
                 return system_memory_store;
             },
             after: (system_memory_store) => {
                 this.forEachEnabledSystem((system, key) => {
-                    const memory = JSON.parse(system_memory_store[key] ?? null);
+                    const memory = JSON.parse(system_memory_store[key] ?? "null");
                     system.OnScriptReloadAfter(memory);
                     system.OnScriptReload();
                 });

@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { test } from "bun:test";
 import { Grid3D, Display2D } from "../grid";
 import { SeededRandomNumberGenerator } from "../random";
 import PathCrawler from "./PathCrawler";

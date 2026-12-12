@@ -31,10 +31,9 @@
    Display2D(g)
    ```
 */
-import Grid3D from "./Grid3D";
+import type Grid3D from "./Grid3D";
 import SubGrid from "./SubGrid";
 import GridLens from "./GridLens";
-import type GridType from "./GridType";
 import GridError from "./GridError";
 import { Point3, BBox3 } from "../math";
 import { range } from "../util";
@@ -115,14 +114,14 @@ export default class SubView<T> {
     }
 
     forEachElement(f: (e: GridLens<T>) => void): SubView<T> {
-	this.element_set.forEach((value, key, s) => f(this.grid.lensFromIndex(value)));
+	this.element_set.forEach((value) => f(this.grid.lensFromIndex(value)));
 	return this;
     }
 
     /**
        Returns the GridView with the given GridType as it's parent.
      */
-    withOwner(g: GridType<T>): SubView<T> {
+    withOwner(g: Grid3D<T>): SubView<T> {
 	const sv = g.subView();
 	this.forEachElement((e) => {
 	    sv.set(e.withOwner(g));
@@ -236,7 +235,7 @@ export default class SubView<T> {
       Returns true if the given offset and dimension can be
       represented in the populated SubView
     */
-    private fitsChunk(x, y, z, width, height, depth): boolean {
+    fitsChunk(x: number, y: number, z: number, width: number, height: number, depth: number): boolean {
 	const opts = { x, y, z, width, height, depth };
 	if (!this.grid.fitsSubGrid(opts)) return false;
 	const sv = this.grid.subGrid(opts).toPopulatedSubView();
@@ -247,7 +246,7 @@ export default class SubView<T> {
       Attempts to find a vacant space in SubView that can hold a
       SubGrid with the given dimensions, or returns null.
     */
-    private findChunk(width: number, height: number, depth: number = 1): SubGrid | null {
+    findChunk(width: number, height: number, depth: number = 1): SubGrid<T> | null {
 	const sv_bb = this.toBBox3();
 
 	// return null for obvious chunk sizes that don't fit
@@ -290,7 +289,7 @@ export default class SubView<T> {
          the fewest number of subgrids to fill the subview within the
          given constraints.
     */
-    chunks(opts: { width?: number, height?: number, depth?: number } = {}): Array<SubGrid> {
+    chunks(opts: { width?: number, height?: number, depth?: number } = {}): Array<SubGrid<T>> {
 	const width = opts.width ?? null;
 	const height = opts.height ?? null;
 	const depth = opts.depth ?? null;
@@ -303,7 +302,7 @@ export default class SubView<T> {
 	const h_listing = (height === null) ? range(sv_bb.h, 1) : [ height ];
 	const d_listing = (depth === null) ? range(sv_bb.d, 1) : [ depth ];
 
-	let chunk_listing = [];
+	let chunk_listing: Array<SubGrid<T>> = [];
 	// Iterate over different dimensional shapes to iteratively try out over each section of subview
 	d_listing.forEach((d) => {
 	    h_listing.forEach((h) => {
@@ -393,9 +392,9 @@ export default class SubView<T> {
     /**
        MaxRect Implementation. Faster Bin-Packing.
     */
-    maxRects(): Array<SubGrid> {
+    maxRects(): Array<SubGrid<T>> {
 	let sv = this.clone();
-	let rect_listing = [];
+	let rect_listing: Array<SubGrid<T>> = [];
 
 	while(true) {
 	    const elem = sv.firstElement();

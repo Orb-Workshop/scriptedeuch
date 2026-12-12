@@ -1,12 +1,8 @@
 import { Instance as CSS, CSPlayerPawn } from "cs_script/point_script";
-import type {
-    CSPlayerController,
-} from "cs_script/point_script";
 import { GetPlayerName } from "../util";
 import { System } from "../base";
 
 export default class PlayerHealthRegenerationSystem extends System {
-    private current_time: number = CSS.GetGameTime();
     private regeneration_rate: number;
     private regeneration_delay: number;
     private max_health_recovery: number;
@@ -85,7 +81,7 @@ export default class PlayerHealthRegenerationSystem extends System {
         return this.player_listing[player_name];
     }
 
-    override OnBeforePlayerDamage(event) {
+    override OnBeforePlayerDamage(event: { damage?: number, player: CSPlayerPawn }): any {
         const damage = event.damage || 0;
         const player_pawn = event.player;
         this._resetPlayer(player_pawn, damage);

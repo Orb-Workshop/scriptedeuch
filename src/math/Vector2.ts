@@ -53,7 +53,7 @@ export default class Vector2 {
         return this.sub(v).magnitude();
     }
 
-    equals(v): boolean {
+    equals(v: Vector2): boolean {
         return this.x === v.x && this.y === v.y;
     }
 

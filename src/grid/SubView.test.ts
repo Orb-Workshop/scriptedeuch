@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test";
-import SubView from "./SubView";
+import type SubGrid from "./SubGrid";
 import Grid3D from "./Grid3D";
 import { SeededRandomNumberGenerator } from "../random";
 import { Display2D } from "./utils";
 
 test("SubView Init 1", () => {
-    let g = new Grid3D({ width: 50, height: 50, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 50, height: 50, sentinel: 0 });
     let srng = new SeededRandomNumberGenerator("test");
     let sv = g.subView();
 
@@ -22,13 +22,13 @@ test("SubView Init 1", () => {
 });
 
 test("SubView Init 2", () => {
-    let g = new Grid3D({ width: 50, height: 50, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 50, height: 50, sentinel: 0 });
     let srng = new SeededRandomNumberGenerator();
     let sv = g.subView();
     const MAX_CYCLES = 1000;
     const MAX_NUM_UNIONS = 16;
     let num_unions = 0;
-    let sg_listing = [];
+    let sg_listing: Array<SubGrid<string | number>> = [];
     for (let cycle = 0; cycle < MAX_CYCLES; cycle++) {
 	if (num_unions >= MAX_NUM_UNIONS) break;
 	const dimensions = {
@@ -54,13 +54,13 @@ test("SubView Init 2", () => {
 });
 
 test("SubView Init 3D", () => {
-    let g = new Grid3D({ width: 50, height: 50, depth: 10, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 50, height: 50, depth: 10, sentinel: 0 });
     let srng = new SeededRandomNumberGenerator();
     let sv = g.subView();
     const MAX_CYCLES = 1000;
     const MAX_NUM_UNIONS = 16;
     let num_unions = 0;
-    let sg_listing = [];
+    let sg_listing: Array<SubGrid<string | number>> = [];
     for (let cycle = 0; cycle < MAX_CYCLES; cycle++) {
 	if (num_unions >= MAX_NUM_UNIONS) break;
 	const dimensions = {
@@ -89,7 +89,7 @@ test("SubView Init 3D", () => {
 });
 
 test("SubView setting and getting", () => {
-    let g = new Grid3D({ width: 3, height: 3, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 3, height: 3, sentinel: 0 });
     let sv = g.subView();
     g.forEachIndex((i, j, k) => {
 	const l = g.lens(i, j, k);
@@ -105,7 +105,7 @@ test("SubView setting and getting", () => {
 });
 
 test("SubView insertGrid", () => {
-    let g = new Grid3D({ width: 12, height: 10, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 12, height: 10, sentinel: 0 });
     let sv = g.subView();
     sv.insertGrid(g.subGrid({ width: 6, height: 5 }));
     sv.forEachElement(e => e.set("."));
@@ -115,7 +115,7 @@ test("SubView insertGrid", () => {
 });
 
 test("SubView centerPoint 1", () => {
-    let g = new Grid3D({ width: 12, height: 10, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 12, height: 10, sentinel: 0 });
     let sv = g.subView();
     sv.insertGrid(g.subGrid({ width: 6, height: 5 }));
     const cp = sv.centerPoint();
@@ -125,7 +125,7 @@ test("SubView centerPoint 1", () => {
 });
 
 test("SubView centerPoint 2", () => {
-    let g = new Grid3D({ width: 12, height: 10, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 12, height: 10, sentinel: 0 });
     let sv = g.subView();
     sv.insertGrid(g.subGrid({ width: 6, height: 5, x: 2, y: 2 }));
     const cp = sv.centerPoint();
@@ -135,7 +135,7 @@ test("SubView centerPoint 2", () => {
 });
 
 test("SubView fitsChunk", () => {
-    let g = new Grid3D({ width: 5, height: 5, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 5, height: 5, sentinel: 0 });
     let sv = g.subView();
     sv.insertGrid(g.subGrid({ width: 5, height: 5 }));
     expect(sv.fitsChunk(0, 0, 0, 5, 5, 1)).toEqual(true);
@@ -149,23 +149,23 @@ test("SubView fitsChunk", () => {
 });
 
 test("SubView findChunk", () => {
-    let g = new Grid3D({ width: 5, height: 5, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 5, height: 5, sentinel: 0 });
     let sv = g.subView();
     sv.insertGrid(g.subGrid({ x: 1, y: 1, width: 3, height: 3 }));
     const chunk = sv.findChunk(3, 3);
     expect(chunk).not.toBeNull();
-    expect(chunk.width).toEqual(3);
-    expect(chunk.height).toEqual(3);
-    expect(chunk.depth).toEqual(1);
-    expect(chunk.x).toEqual(1);
-    expect(chunk.y).toEqual(1);
-    expect(chunk.z).toEqual(0);
+    expect(chunk!.width).toEqual(3);
+    expect(chunk!.height).toEqual(3);
+    expect(chunk!.depth).toEqual(1);
+    expect(chunk!.x).toEqual(1);
+    expect(chunk!.y).toEqual(1);
+    expect(chunk!.z).toEqual(0);
 });
 
 test("SubView chunks 1", () => {
-    let g = new Grid3D({ width: 10, height: 1, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 10, height: 1, sentinel: 0 });
     let sv = g.subView();
-    const setl = i => sv.add(g.index(i, 0, 0));
+    const setl = (i: number) => sv.add(g.index(i, 0, 0));
     setl(0);
     setl(1);
 
@@ -184,9 +184,9 @@ test("SubView chunks 1", () => {
 });
 
 test("SubView chunks 2", () => {
-    let g = new Grid3D({ width: 10, height: 1, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 10, height: 1, sentinel: 0 });
     let sv = g.subView();
-    const setl = i => sv.add(g.index(i, 0, 0));
+    const setl = (i: number) => sv.add(g.index(i, 0, 0));
     setl(0);
     setl(1);
 
@@ -206,9 +206,9 @@ test("SubView chunks 2", () => {
 });
 
 test("SubView chunks 3", () => {
-    let g = new Grid3D({ width: 10, height: 10, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 10, height: 10, sentinel: 0 });
     let sv = g.subView();
-    const setl = i => sv.add(g.index(i, 0, 0));
+    const setl = (i: number) => sv.add(g.index(i, 0, 0));
     setl(0);
     setl(1);
 
@@ -231,9 +231,9 @@ test("SubView chunks 3", () => {
 });
 
 test("SubView chunks 1h", () => {
-    let g = new Grid3D({ width: 1, height: 10, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 1, height: 10, sentinel: 0 });
     let sv = g.subView();
-    const setl = j => sv.add(g.index(0, j, 0));
+    const setl = (j: number) => sv.add(g.index(0, j, 0));
     setl(0);
     setl(1);
 
@@ -252,9 +252,9 @@ test("SubView chunks 1h", () => {
 });
 
 test("SubView chunks 2h", () => {
-    let g = new Grid3D({ width: 10, height: 10, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 10, height: 10, sentinel: 0 });
     let sv = g.subView();
-    const setl = j => sv.add(g.index(0, j, 0));
+    const setl = (j: number) => sv.add(g.index(0, j, 0));
     setl(0);
     setl(1);
 
@@ -273,9 +273,9 @@ test("SubView chunks 2h", () => {
 });
 
 test("SubView chunks 3h", () => {
-    let g = new Grid3D({ width: 128, height: 128, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 128, height: 128, sentinel: 0 });
     let sv = g.subView();
-    const setl = j => sv.add(g.index(0, j, 0));
+    const setl = (j: number) => sv.add(g.index(0, j, 0));
     setl(0);
     setl(1);
 
@@ -294,9 +294,9 @@ test("SubView chunks 3h", () => {
 });
 
 test("SubView chunks 2d", () => {
-    let g = new Grid3D({ width: 128, height: 128, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 128, height: 128, sentinel: 0 });
     let sv = g.subView();
-    const setl = i => sv.add(g.index(i, i, 0));
+    const setl = (i: number) => sv.add(g.index(i, i, 0));
     setl(0);
     setl(1);
 
@@ -312,7 +312,7 @@ test("SubView chunks 2d", () => {
 });
 
 test("SubView chunks 2d 2", () => {
-    let g = new Grid3D({ width: 32, height: 32, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 32, height: 32, sentinel: 0 });
     let sv = g.subView();
 
     g.forEachIndex((i, j, k) => {
@@ -324,7 +324,7 @@ test("SubView chunks 2d 2", () => {
 });
 
 test("SubView maxRects 1", () => {
-    let g = new Grid3D({ width: 32, height: 32, sentinel: 0 });
+    let g = new Grid3D<string | number>({ width: 32, height: 32, sentinel: 0 });
     let sv = g.subView();
 
     g.forEachIndex((i, j, k) => {

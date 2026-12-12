@@ -43,11 +43,11 @@ export default class SchedulingSystem extends System {
         return task_id;
     }
 
-    private removeTask(id) {
+    private removeTask(id: number) {
         this.task_listing = this.task_listing.filter((task: Task) => task.id !== id)
     }
-    public clearTimeout(id) {this.removeTask(id)};
-    public clearInterval(id) {this.removeTask(id)};
+    public clearTimeout(id: number) {this.removeTask(id)};
+    public clearInterval(id: number) {this.removeTask(id)};
     
     override Think() {
         this.task_listing.forEach((task: Task) => {

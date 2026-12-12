@@ -62,30 +62,30 @@ export default class DeathmatchSpawnerSystem extends System {
     }
 
     _disableAllSpawners() {
-        DeathmatchSpawnerSystem.RetrievePlayerSpawns().forEach((spawner) => {
+        DeathmatchSpawnerSystem.RetrievePlayerSpawns().forEach((spawner: Entity) => {
             CSS.EntFireAtTarget({target: spawner, input: "SetDisabled"});
         });
         this.enabled_spawners = [];
     }
 
-    _enableSpawner(spawner) {
+    _enableSpawner(spawner: Entity) {
         CSS.EntFireAtTarget({target: spawner, input: "SetEnabled"});
         this.enabled_spawners.push(spawner);
     }
 
-    _getDisabledSpawners() {
-        return DeathmatchSpawnerSystem.RetrievePlayerSpawns().filter((spawner) => {
+    _getDisabledSpawners(): Array<Entity> {
+        return DeathmatchSpawnerSystem.RetrievePlayerSpawns().filter((spawner: Entity) => {
             return (this.enabled_spawners.indexOf(spawner) < 0);
         });
     }
 
-    _scoreSpawner(spawner) {
+    _scoreSpawner(spawner: Entity): [Entity, number] {
         const spawner_position = Vector.From(spawner.GetAbsOrigin());
         const player_positions = DeathmatchSpawnerSystem.GetAlivePlayers().map((player_controller) => {
             const player_pawn = player_controller.GetPlayerPawn();
-            return Vector.From(player_pawn.GetAbsOrigin());
+            return Vector.From(player_pawn!.GetAbsOrigin());
         });
-        const active_spawn_positions = this.enabled_spawners.map((spawner) => {
+        const active_spawn_positions = this.enabled_spawners.map((spawner: Entity) => {
             return Vector.From(spawner.GetAbsOrigin());
         });
 
@@ -102,7 +102,7 @@ export default class DeathmatchSpawnerSystem extends System {
         this._disableAllSpawners();
         CSS.Msg("Number of Dead Players: " + DeathmatchSpawnerSystem.GetDeadPlayers().length);
         DeathmatchSpawnerSystem.GetDeadPlayers().forEach((_) => {
-            const spawner_scores = this._getDisabledSpawners().map((spawner) => {
+            const spawner_scores = this._getDisabledSpawners().map((spawner: Entity) => {
 	        return this._scoreSpawner(spawner);
             });
 
@@ -119,7 +119,7 @@ export default class DeathmatchSpawnerSystem extends System {
             CSS.Msg(spawner_scores);
 
             // Choose the highest score
-            const [best_spawner] = sorted_spawner_scores.pop();
+            const [best_spawner] = sorted_spawner_scores.pop()!;
             this._enableSpawner(best_spawner);
         });
     }

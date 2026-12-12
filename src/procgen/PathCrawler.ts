@@ -2,8 +2,7 @@
    Drunken Stroll Path Crawler.
  */
 
-import { GridLens, SubGrid } from "../grid";
-import type { GridType } from "../grid";
+import type { GridLens, GridType } from "../grid";
 import { SeededRandomNumberGenerator } from "../random";
 
 export default class PathCrawler<T> {
@@ -21,7 +20,7 @@ export default class PathCrawler<T> {
 
     // Crawl Options
     steps: number = 10;
-    starting_point: GridLens<T> = null;
+    starting_point: GridLens<T> | null = null;
     distribution: any;
 
     constructor(grid: GridType<T>, srng: SeededRandomNumberGenerator) {
@@ -36,7 +35,11 @@ export default class PathCrawler<T> {
 	return this.grid.lens(x, y, z);
     }
 
-    crawl(opts = {}): Array<GridLens<T>> {
+    crawl(opts: {
+	steps?: number,
+	starting_point?: GridLens<T> | null,
+	distribution?: any,
+    } = {}): Array<GridLens<T>> {
 	const {
 	    steps = 10,
 	    starting_point = null,
@@ -57,12 +60,12 @@ export default class PathCrawler<T> {
 		bottom: (crawler.z <= 0) ? 0 : this.distribution.bottom,
 	    };
 	    switch(this.srng.randomDistribution(l_distribution)) {
-		case "left": crawler = crawler.left(); break;
-		case "right": crawler = crawler.right(); break;
-		case "up": crawler = crawler.up(); break;
-		case "down": crawler = crawler.down(); break;
-		case "top": crawler = crawler.top(); break;
-		case "bottom": crawler = crawler.bottom(); break;
+		case "left": crawler = crawler.left()!; break;
+		case "right": crawler = crawler.right()!; break;
+		case "up": crawler = crawler.up()!; break;
+		case "down": crawler = crawler.down()!; break;
+		case "top": crawler = crawler.top()!; break;
+		case "bottom": crawler = crawler.bottom()!; break;
 	    }
 	    crawl_path.push(crawler);
 	}
