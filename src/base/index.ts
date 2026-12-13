@@ -1,6 +1,6 @@
 /**
     The Fundamental Library Framework. Systems and Actors are extended
-    from `Base.System` and `Base.Actor`, while `Base.Mount` mounts
+    from `Base.System` and `Base.Actor`, while `Mount` mounts
     them with the point_script `Instance.On*` events.
  */
 

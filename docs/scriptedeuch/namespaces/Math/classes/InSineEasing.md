@@ -1,0 +1,61 @@
+[scriptedeuch](../../../../README.md) / [Math](../README.md) / InSineEasing
+
+# InSineEasing
+
+## Hierarchy
+
+[View Summary](../../../../hierarchy.md)
+
+### Extends
+
+- `default`
+
+## Constructors
+
+### Constructor
+
+> **new InSineEasing**(`start`, `end`): `EaseInSine`
+
+#### Parameters
+
+##### start
+
+`number`
+
+##### end
+
+`number`
+
+#### Returns
+
+`EaseInSine`
+
+#### Overrides
+
+`Easing.constructor`
+
+## Methods
+
+### Calculate()
+
+> `protected` **Calculate**(`x`): `number`
+
+Calculate the easing within the `this.start` and `this.end`
+window. This method is extended to provide different easing
+characteristics.
+
+#### Parameters
+
+##### x
+
+`number`
+
+#### Returns
+
+`number`
+
+A constant of `1`. Useless abstract easing!
+
+#### Overrides
+
+`Easing.Calculate`

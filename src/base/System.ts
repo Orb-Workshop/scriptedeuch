@@ -49,7 +49,7 @@ export default abstract class System {
     // Overrideable Methods in Event Cycle
     //
     /**
-       Replacement for `Instance.SetThink()` when used with `Base.Mount`.
+       Replacement for `Instance.SetThink()` when mounted with `Mount`.
        @overload
      */
     Think(): void { } // Override for CSS.SetThink

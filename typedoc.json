@@ -2,23 +2,32 @@
     "$schema": "https://typedoc-plugin-markdown.org/schema.json",
     "entryPoints": ["./src/index.ts"],
     "out": "./docs",
-    "plugin": ["typedoc-plugin-markdown"],
-    "readme": "none",
+    "plugin": ["typedoc-plugin-no-inherit", "typedoc-plugin-markdown"],
+    "readme": "TYPEDOC_OVERVIEW.md",
     "mergeReadme": true,
-    "enumMembersFormat": "table",
-    "parametersFormat": "table",
-    "propertiesFormat": "table",
-    "typeDeclarationFormat": "table",
-    "indexFormat": "table",
-    "outputFileStrategy": "modules",
-    "gitRevision": "master",
-    "router": "module",
-    "navigation": {
-	"includeCategories": true,
-	"includeGroups": true,
-	"includeFolders": true
+    "router": "member",
+    "flattenOutputFiles": false,
+    "enumMembersFormat": "list",
+    "parametersFormat": "list",
+    "propertiesFormat": "list",
+    "typeDeclarationFormat": "list",
+    "indexFormat": "list",
+    "expandObjects": true,
+    "inheritNone": true,
+    "excludePrivate": true,
+    "disableSources": true,
+    "sort": ["source-order"],
+    "pageTitleTemplates": {
+        "member": "{name}"
     },
-    "flattenOutputFiles": true,
-    "hideBreadcrumbs": true,
-    "hidePageHeader": true
+    "includeHierarchySummary": true,
+    "gitRevision": "master",
+    "navigation": {
+        "includeCategories": true,
+        "includeGroups": true,
+        "includeFolders": true
+    },
+    "hideBreadcrumbs": false,
+    "hidePageHeader": true,
+    "hideGenerator": true
 }

@@ -6,27 +6,27 @@
     @example
     ```ts
     import { Instance as CSS } from "cs_script/point_script";
-    import { Base } from "scriptedeuch";
+    import { Base, Mount } from "scriptedeuch";
     class EchoActivate extends Base.System {
       constructor() { super() }
       override OnActivate() { CSS.Msg("Activated!") }
     }
-    Base.Mount.Register("EchoActivate", new EchoActivate());
-    Base.Mount.Start();
+    Mount.Register("EchoActivate", new EchoActivate());
+    Mount.Start();
     ```
 
     An Example of `Base.Actor` using the mounter.
     ```ts
     import { Instance as CSS } from "cs_script/point_script";
-    import { Base } from "scriptedeuch";
-    class EchoActivate extends Base.Actor
+    import { Base, Mount } from "scriptedeuch";
+    class EchoActivate extends Base.Actor {
       constructor() {
         super()
         CSS.Msg("Activated!");
       }
     }
     const echo = new EchoActivate();
-    Base.Mount.Start();
+    Mount.Start();
     ```
  */
 

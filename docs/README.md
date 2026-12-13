@@ -1,103 +1,58 @@
-# scriptedeuch
+# scriptedeuch API
+
+TypeScript API reference for **scriptedeuch**, a library and framework for
+CS2 workshop maps. For an introduction, quickstart examples, and the
+actor/system model, see the
+[project README](https://github.com/Orb-Workshop/scriptedeuch#readme).
+
+## How to read these docs
+
+- Each namespace (`Base`, `System`, `Actor`, `Entity`, ...) has its own
+  index page. Declarations are generated as separate pages inside that
+  namespace, so you can open a single class instead of scrolling one large
+  file.
+- Inherited members are documented once on their base class page, so each
+  subclass page lists only the members it declares or overrides.
+- Signatures, parameters, and properties are rendered as lists, and inline
+  object option types are expanded, so option names are readable.
+- `Mount` is exported from the package root. It is the runtime entry point
+  for registering `Base.System` and `Base.Actor` instances.
+
+## Modules at a glance
+
+| Module | Purpose |
+| ------ | ------ |
+| `Mount` (root class) | Registers, starts, stops, and enables `Base.System` and `Base.Actor` instances. |
+| `Base` | Abstract `System` and `Actor` classes, `ThinkTask`, `MessageTask`, `Asset`, `Default`. |
+| `System` | Ready-made mountable gameplay systems (health regen, models, double jump, knife dash, announcer, and more). |
+| `Actor` | Auto-mounting actors such as `Projectile`, `Explosion`, `PlayerMount`, and `PlayerInvincibility`. |
+| `Effect` | `Controller` and `IEffect` for interacting status and environmental effects. |
+| `Event` | Tagged `Listener`/`Sender` messaging and global round/player events. |
+| `Entity` | Typed wrappers for CS2 entities (`FuncButton`, `EnvironmentFade`, `CustomHudLayout`, and others). |
+| `Math` | `Vector2`/`Vector3`, `QAngle`, `BBox2`/`BBox3`, points, line segments, `Voronoi`, easing. |
+| `Grid` | `Grid3D`, `SubGrid`, `SubView`, `GridLens`, and `PathFinding`. |
+| `Random` | Seeded and unseeded randomness helpers, including `SeededRandomNumberGenerator`. |
+| `Noise` | 2D `SimplexNoise`. |
+| `Procgen` | `DiffusionLimitedAggregation`, `RoomGeneration`, and `PathCrawler`. |
+| `Util` | Player, entity, naming, and object helpers. |
+| `Color` (root class) | `Color` class with HSLA conversion and CS2 color compatibility. |
 
 ## Namespaces
 
-| Namespace | Description |
-| ------ | ------ |
-| [Actor](Namespace.Actor.md) | Spawnable Actors (Auto-Mounting) that extend `Base.Actor` |
-| [Base](Namespace.Base.md) | Base Library Framework Components |
-| [Entity](Namespace.Entity.md) | Entity Helper Library |
-| [Event](Namespace.Event.md) | Event Listener and Sender |
-| [Grid](Namespace.Grid.md) | Grid Library |
-| [Math](Namespace.Math.md) | Math Library |
-| [Noise](Namespace.Noise.md) | Noisy Library |
-| [Procgen](Namespace.Procgen.md) | Procedural Generation Library |
-| [Random](Namespace.Random.md) | Randomness Library |
-| [System](Namespace.System.md) | Mountable Systems that extend `Base.System` |
-| [Util](Namespace.Util.md) | Utility Library |
+- [Actor](scriptedeuch/namespaces/Actor/README.md)
+- [Base](scriptedeuch/namespaces/Base/README.md)
+- [Effect](scriptedeuch/namespaces/Effect/README.md)
+- [Entity](scriptedeuch/namespaces/Entity/README.md)
+- [Event](scriptedeuch/namespaces/Event/README.md)
+- [Grid](scriptedeuch/namespaces/Grid/README.md)
+- [Math](scriptedeuch/namespaces/Math/README.md)
+- [Noise](scriptedeuch/namespaces/Noise/README.md)
+- [Procgen](scriptedeuch/namespaces/Procgen/README.md)
+- [Random](scriptedeuch/namespaces/Random/README.md)
+- [System](scriptedeuch/namespaces/System/README.md)
+- [Util](scriptedeuch/namespaces/Util/README.md)
 
 ## Classes
 
-### Color
-
-Defined in: [src/color/Color.ts:15](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L15)
-
-Color Library
-
-#### Implements
-
-- `unknown`
-
-#### Constructors
-
-##### Constructor
-
-> **new Color**(`r`, `g`, `b`, `a?`): [`Color`](#color)
-
-Defined in: [src/color/Color.ts:20](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L20)
-
-###### Parameters
-
-| Parameter | Type | Default value |
-| ------ | ------ | ------ |
-| `r` | `number` | `undefined` |
-| `g` | `number` | `undefined` |
-| `b` | `number` | `undefined` |
-| `a` | `number` | `MAX_VALUE` |
-
-###### Returns
-
-[`Color`](#color)
-
-#### Properties
-
-| Property | Modifier | Type | Defined in |
-| ------ | ------ | ------ | ------ |
-| <a id="a"></a> `a` | `public` | `number` | [src/color/Color.ts:19](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L19) |
-| <a id="b"></a> `b` | `public` | `number` | [src/color/Color.ts:18](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L18) |
-| <a id="g"></a> `g` | `public` | `number` | [src/color/Color.ts:17](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L17) |
-| <a id="r"></a> `r` | `public` | `number` | [src/color/Color.ts:16](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L16) |
-
-#### Methods
-
-##### toHSLA()
-
-> **toHSLA**(): `HSLAType`
-
-Defined in: [src/color/Color.ts:59](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L59)
-
-###### Returns
-
-`HSLAType`
-
-##### From()
-
-> `static` **From**(`__namedParameters`): [`Color`](#color)
-
-Defined in: [src/color/Color.ts:27](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L27)
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `ColorType` |
-
-###### Returns
-
-[`Color`](#color)
-
-##### FromHSLA()
-
-> `static` **FromHSLA**(`__namedParameters`): [`Color`](#color)
-
-Defined in: [src/color/Color.ts:31](https://github.com/Orb-Workshop/scriptedeuch/blob/master/src/color/Color.ts#L31)
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `HSLAType` |
-
-###### Returns
-
-[`Color`](#color)
+- [Color](classes/Color.md)
+- [Mount](classes/Mount.md)

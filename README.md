@@ -1,13 +1,13 @@
 # scriptedeuch
 
-*ScriptedEuch is in beta and still considered in an experimental state*
+*scriptedeuch is in beta and still considered experimental*
 
 **scriptedeuch** is a Library and Framework to be used within CS2
   workshop maps. It is supposed to provide useful tools to ease
   development, and works in tandem with
   [bundledeuch](https://github.com/Orb-Workshop/bundledeuch) to
   quickly develop prototypes for inspiring game modes, custom weapons,
-  and your hearts intent.
+  and your heart's intent.
 
 API Documentation: [here](docs/README.md)
 
@@ -16,44 +16,44 @@ API Documentation: [here](docs/README.md)
 ### I want my players to regenerate health like Torus.
 
 ```typescript
-import { Base, System } from "scriptedeuch";
+import { Mount, System } from "scriptedeuch";
 
-Base.Mount.Register("HealthRegen", new System.PlayerHealthRegeneration({
+Mount.Register("HealthRegen", new System.PlayerHealthRegeneration({
   regeneration_rate: 10.0,    // Health Per Second
   regeneration_delay: 5.0,    // Seconds
   max_health_recovery: 100.0, // 0-100
 }));
-Base.Mount.Start();
+Mount.Start();
 ```
 
 ### I want to change the default player models
 ```typescript
-import { Base, System } from "scriptedeuch";
+import { Mount, System } from "scriptedeuch";
 
-Base.Mount.Register("PlayerModelChanger", new System.PlayerModelChanger({
+Mount.Register("PlayerModelChanger", new System.PlayerModelChanger({
   point_script_targetname: "main.script",
   t_models: ["characters/models/tm_professional/tm_professional_varg.vmdl"],
   ct_models: ["characters/models/ctm_swat/ctm_swat_variante.vmdl"],
   t_colors: [{r: 255, g: 255, b: 255}],
   ct_colors: [{r: 255, g: 255, b: 255}],
 });
-Base.Mount.Start();
+Mount.Start();
 ```
 
 ### I want to double jump
 ```typescript
-import { Base, System } from "scriptedeuch";
+import { Mount, System } from "scriptedeuch";
 
-Base.Mount.Register("DoubleJump", new System.DoubleJump());
-Base.Mount.Start();
+Mount.Register("DoubleJump", new System.DoubleJump());
+Mount.Start();
 ```
 
 ### I want to knife dash (right-clicking with knife results in a dash)
 ```typescript
-import { Base, System } from "scriptedeuch";
+import { Mount, System } from "scriptedeuch";
 
-Base.Mount.Register("KnifeDash", new System.KnifeDash());
-Base.Mount.Start();
+Mount.Register("KnifeDash", new System.KnifeDash());
+Mount.Start();
 ```
 
 ### I want to track killing sprees, and play sounds to players
@@ -64,13 +64,13 @@ imported into your map.
 
 ```typescript
 import { Instance as CSS } from "cs_script/point_script";
-import { Base, System, Util } from "scriptedeuch";
+import { Mount, System, Util } from "scriptedeuch";
 
-const soundEventSystem = Base.Mount.Register("SoundEvents", new System.SoundEvent({
+const soundEventSystem = Mount.Register("SoundEvents", new System.SoundEvent({
   debug: false,
 }));
 
-Base.Mount.Register("GameAnnouncer", new System.GameAnnouncer({
+Mount.Register("GameAnnouncer", new System.GameAnnouncer({
   callback:(obj) => {
     let {player_pawn, player_stats} = obj;
     let {kills_with_same_weapon = 0,
@@ -87,12 +87,70 @@ Base.Mount.Register("GameAnnouncer", new System.GameAnnouncer({
     // Kill Ping
     soundEventSystem.PlaySoundToPlayer(player_pawn, "Vote.Passed", true);
 }});
-Base.Mount.Start();
+Mount.Start();
+```
+
+## Library Modules
+
+The Quickstart only touches the framework and its mountable systems. Most
+of the library is exposed as standalone namespaces; `Mount` and `Color` are
+package-root exports.
+
+| Module | What it provides |
+| ------ | ------ |
+| `Mount` (root class) | Runtime mounter: registers, starts, stops, and enables systems and actors. |
+| `Base` | Framework core: abstract `System` and `Actor` classes, `ThinkTask`, `MessageTask`, plus `Asset`/`Default` helpers. |
+| `System` | Ready-made mountable systems: `PlayerHealthRegeneration`, `PlayerModelChanger`, `DoubleJump`, `KnifeDash`, `GameAnnouncer`, `SoundEvent`, `FreezeTime`, `Dialog`, `DeathmatchSpawner`, `PlayerSliding`, `Scheduling`, `WeaponReplacement`. |
+| `Actor` | Auto-mounting actors: `Projectile`, `Explosion`, `PlayerMount`, `PlayerInvincibility`. |
+| `Effect` | `Controller` and `IEffect` for composable status and environmental effects that react to one another. |
+| `Event` | Tagged `Listener`/`Sender` messaging plus global `OnActivate`, `OnRoundStart`, `OnRoundEnd`, and `OnPlayerJump` events. |
+| `Entity` | Typed wrappers over CS2 entities such as `FuncButton`, `EnvironmentFade`, `CustomHudLayout`, `TriggerTeleport`, `PropDynamic`, and particle systems. |
+| `Math` | `Vector2`/`Vector3`, `QAngle`, `BBox2`/`BBox3`, `Point2`/`Point3`, `LineSegment2`/`LineSegment3`, `Voronoi`, and easing functions. |
+| `Grid` | `Grid3D` for grid data, with `SubGrid`, `SubView`, `GridLens`, and `PathFinding`. |
+| `Random` | `SeededRandomNumberGenerator`, `RandomChoiceGenerator`, and `RandomInteger`/`RandomWord`/`RandomSeed`. |
+| `Noise` | `SimplexNoise` for 2D procedural noise. |
+| `Procgen` | `DiffusionLimitedAggregation`, `RoomGeneration`, and `PathCrawler`. |
+| `Util` | Helpers such as `GetPlayerName`, `AllPlayers`, `DeepCopy`, `range`, `UniqueGen`, `Memoize`, and `GenerateAddOutput`. |
+| `Color` (root class) | `Color` class with HSLA conversion and CS2 color-interface compatibility. |
+
+### Grouped overview
+
+- **Framework** (`Base`, `System`, `Actor`, `Effect`, `Event`): define
+  event-driven systems, spawn auto-mounting actors, and route messages
+  between them. This is the layer demonstrated in the Quickstart.
+- **Data and generation** (`Math`, `Grid`, `Random`, `Noise`, `Procgen`):
+  math primitives, grid storage and pathfinding, seeded randomness, noise,
+  and procedural layout algorithms.
+- **Entities and presentation** (`Entity`, `Color`): typed entity wrappers
+  and color manipulation.
+- **Utilities** (`Util`): small shared helpers for players, entities, and names.
+
+### Standalone modules
+
+Most namespaces are plain TypeScript and can be imported without starting
+`Mount`:
+
+```typescript
+import { Math, Random, Grid } from "scriptedeuch";
+
+// Math: adapt CS2 vectors or build them directly.
+const forward = Math.Vector3.From({ x: 0, y: 0, z: 1 });
+const offset = forward.scale(128).add(Math.Vector3.Zero);
+
+// Random: reproducible values from a seed.
+const rng = new Random.SeededRandomNumberGenerator("my-map-seed");
+const roll = rng.randomInteger(1, 6);
+const loot = rng.randomDistribution({ rifle: 3, pistol: 5, knife: 1 });
+
+// Grid: pathfind across a grid of costs.
+const costs = new Grid.Grid3D<number>({ width: 16, height: 16, sentinel: 1 });
+const finder = new Grid.PathFinding(costs);
+const route = finder.getShortestPaths({ x: 0, y: 0 }).getPathTo(15, 15);
 ```
 
 ## Detailed Description
 
-**scriptedeuch** as a fundamental step employs a *Mount*ing process (`Base.Mount`),
+**scriptedeuch** as a fundamental step employs a *Mount*ing process (`Mount`),
   which works closely with System classes (`Base.System`).
 
 How you would typically write a CS script
@@ -138,12 +196,12 @@ Instance.OnPlayerReset((event) => {
 ```
 
 Here's the same example written using the **scriptedeuch** mounter
-`Base.Mount` and systems framework `Base.System`. Individual systems
+`Mount` and systems framework `Base.System`. Individual systems
 can handle events independently of the Instance event handler.
 
 ```typescript
 //import { Instance } from "cs_script/point_script";
-import { Base } from "scriptedeuch";
+import { Base, Mount } from "scriptedeuch";
 
 class DoSomething extends Base.System {
   constructor() {
@@ -178,17 +236,17 @@ class DoSomething2 extends Base.System {
 }
 
 // Register system instances with our mounter, give them unique names
-Base.Mount.Register("DoSomething", new DoSomething());
-Base.Mount.Register("DoSomething2", new DoSomething2());
+Mount.Register("DoSomething", new DoSomething());
+Mount.Register("DoSomething2", new DoSomething2());
 
 // Start our mounter.
-Base.Mount.Start(); // Attaches Instance.On* events to the registered systems.
+Mount.Start(); // Attaches Instance.On* events to the registered systems.
 ```
 
 The separation of concerns and encapsulation of logic into individual
 systems allows for easier code re-use.
 
-### I tink, therefore I am.
+### I think, therefore I am.
 
 The mounter also replaces `Instance.SetThink` and
 `Instance.SetNextThink` functionality. Systems can override
@@ -196,7 +254,7 @@ The mounter also replaces `Instance.SetThink` and
 
 ```typescript
 import { Instance as CSS } from "cs_script/point_script";
-import { Base } from "scriptedeuch";
+import { Base, Mount } from "scriptedeuch";
 
 class RepeatingMsgs extends Base.System {
   private num: number = 0;
@@ -214,8 +272,8 @@ class RepeatingMsgs extends Base.System {
     CSS.Msg(this.msgs[this.num++ % len]);
   }
 }
-Base.Mount.Register("Clock", new RepeatingMsgs(["Tick!", "Tock!"]));
-Base.Mount.Start();
+Mount.Register("Clock", new RepeatingMsgs(["Tick!", "Tock!"]));
+Mount.Start();
 ```
 
 ### Actors, and how they tag along
@@ -224,7 +282,7 @@ Here's the same example, but with `Base.Actor`
 
 ```typescript
 import { Instance as CSS } from "cs_script/point_script";
-import { Base } from "scriptedeuch";
+import { Base, Mount } from "scriptedeuch";
 
 class RepeatingMsgs extends Base.Actor {
   private num: number = 0;
@@ -248,12 +306,12 @@ class RepeatingMsgs extends Base.Actor {
 }
 
 const clock = new RepeatingMsgs(["Tick!", "Tock!"]);
-Base.Mount.Start();
+Mount.Start();
 ```
 
 Note the key differences between Actors and Systems:
 
-- Actors do not maintain Instance event overloads (`Instance.On*`, ...), this pattern is used
+- Actors do not maintain Instance event overloads (`Instance.On*`, ...); this pattern is used
   primarily in Systems.
 
 - Actors do not explicitly register with the mounting system. They
@@ -274,10 +332,10 @@ Actors communicate with each other through the DefaultActorPool system.
 This system is auto-mounted upon Base.Actor creation, and communicates
 messages between individual actors and systems.
 
-Consider this Example
+Consider this example
 ```typescript
 import { Instance as CSS } from "cs_script/point_script";
-import { Base } from "scriptedeuch";
+import { Base, Mount } from "scriptedeuch";
 
 class Dog extends Base.Actor {
   static Tag: string = "DogTag";
@@ -385,8 +443,8 @@ class DogSystem extends Base.System {
     DogSystem.KillAll();
   }
 }
-Base.Mount.Register("Dogs", new DogSystem());
-Base.Mount.Start();
+Mount.Register("Dogs", new DogSystem());
+Mount.Start();
 ```
 
 Actors communicate with each other through the static method
